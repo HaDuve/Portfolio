@@ -28,27 +28,29 @@ describe("buildSiteJsonLdGraph — Person", () => {
   });
 
   it.each<Locale>(["de", "en"])(
-    "sets inLanguage on Person for %s",
+    "does not set invalid inLanguage on Person for %s",
     (locale) => {
       const person = nodeById(
         buildSiteJsonLdGraph(locale),
         "https://hannesduve.com/#person",
       );
-      expect(person?.inLanguage).toBe(locale === "en" ? "en" : "de-DE");
+      expect(person?.inLanguage).toBeUndefined();
+      expect(person?.knowsLanguage).toEqual(["de", "en"]);
     },
   );
 });
 
 describe("buildSiteJsonLdGraph — Service", () => {
   it.each<Locale>(["de", "en"])(
-    "emits freelance and coaching services with inLanguage for %s",
+    "emits freelance and coaching services without invalid language props for %s",
     (locale) => {
       const graph = buildSiteJsonLdGraph(locale);
       const services = nodesByType(graph, "Service");
       expect(services).toHaveLength(2);
-      const lang = locale === "en" ? "en" : "de-DE";
       for (const service of services) {
-        expect(service.inLanguage).toBe(lang);
+        // schema.org Service accepts neither inLanguage nor availableLanguage
+        expect(service.inLanguage).toBeUndefined();
+        expect(service.availableLanguage).toBeUndefined();
       }
       expect(
         nodeById(graph, "https://hannesduve.com/#service-freelance")?.name,

@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 
-const rootLayout = readFileSync(
-  path.join(__dirname, "../app/layout.tsx"),
+const localeLayout = readFileSync(
+  path.join(__dirname, "../app/[locale]/layout.tsx"),
   "utf8",
 );
 
@@ -14,10 +14,10 @@ const globalsCss = readFileSync(
 
 describe("display font loading", () => {
   it("loads Instrument Serif via next/font without blocking Google Fonts imports", () => {
-    expect(rootLayout).toContain('from "next/font/google"');
-    expect(rootLayout).toContain("Instrument_Serif");
-    expect(rootLayout).toContain("--font-display-serif");
-    expect(rootLayout).not.toMatch(/fonts\.googleapis\.com|@import url\(/);
+    expect(localeLayout).toContain('from "next/font/google"');
+    expect(localeLayout).toContain("Instrument_Serif");
+    expect(localeLayout).toContain("--font-display-serif");
+    expect(localeLayout).not.toMatch(/fonts\.googleapis\.com|@import url\(/);
   });
 
   it("does not import Google Fonts from globals.css", () => {

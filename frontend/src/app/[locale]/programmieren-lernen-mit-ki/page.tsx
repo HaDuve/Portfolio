@@ -9,6 +9,7 @@ import {
   coachingSections,
 } from "@/data/programmierenLernenMitKi";
 import { isLocale, type Locale } from "@/lib/i18n";
+import { localeOgImages } from "@/lib/ogMeta";
 import {
   COACHING_TOOL_LABELS,
   coachingLandingSections,
@@ -51,6 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${BASE}/de/programmieren-lernen-mit-ki/`,
       locale: "de_DE",
       type: "website",
+      images: localeOgImages("de"),
     },
     twitter: {
       card: "summary_large_image",

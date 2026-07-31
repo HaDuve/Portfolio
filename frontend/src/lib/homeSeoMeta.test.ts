@@ -26,9 +26,11 @@ describe("homeSeoMeta", () => {
     expect(description).toMatch(/eigene app erstellen/);
   });
 
-  it("keeps a non-empty description for each locale", () => {
+  it("keeps meta descriptions in the Ahrefs 120–160 band", () => {
     for (const locale of ["de", "en"] as const) {
-      expect(homeSeoMeta(locale).description.trim().length).toBeGreaterThan(40);
+      const len = homeSeoMeta(locale).description.trim().length;
+      expect(len).toBeGreaterThanOrEqual(120);
+      expect(len).toBeLessThanOrEqual(160);
     }
   });
 });

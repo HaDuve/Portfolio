@@ -27,7 +27,7 @@ describe("freelanceLaneFeaturedProjects", () => {
     expect(labels).toContain("App Store");
     expect(labels).toContain("GitHub");
     expect(hrefs).toContain(
-      "https://apps.apple.com/app/budget-for-nomads/id6446042796",
+      "https://apps.apple.com/de/app/budget-for-nomads/id6446042796",
     );
     expect(hrefs).toContain("https://github.com/HaDuve/TravelCostNative");
   });

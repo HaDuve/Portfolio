@@ -1,4 +1,18 @@
 # Automatic HTTPS (Let's Encrypt). Point hannesduve.com A record to this server.
+
+# One-hop HTTP → HTTPS (root goes straight to /de/ to avoid redirect chains).
+# Do not redirect ACME HTTP-01 so cert renewal keeps working.
+http://hannesduve.com {
+	@root path /
+	redir @root https://hannesduve.com/de/ 308
+
+	@httpsRedirect {
+		not path /
+		not path /.well-known/acme-challenge/*
+	}
+	redir @httpsRedirect https://hannesduve.com{uri} 308
+}
+
 hannesduve.com {
 	root * /var/www/html
 	encode gzip zstd

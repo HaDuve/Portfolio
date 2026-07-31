@@ -8,11 +8,18 @@ import {
   appEntwickelnSections,
 } from "@/data/appEntwickelnFreelancer";
 import { isLocale, type Locale } from "@/lib/i18n";
+import { localeOgImages } from "@/lib/ogMeta";
 import { freelanceLandingSections } from "@/lib/serviceLandingSections";
 import type { Profile } from "@/types/content";
 
 const BASE = "https://hannesduve.com";
 const p = profile as Profile;
+
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return [{ locale: "en" }];
+}
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -48,6 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${BASE}/en/freelance-app-development/`,
       locale: "en_US",
       type: "website",
+      images: localeOgImages("en"),
     },
     twitter: {
       card: "summary_large_image",

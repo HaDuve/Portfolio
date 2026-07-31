@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import legalData from "@/data/legal.json";
 import { localePath } from "@/lib/i18n";
+import { localeOgImages } from "@/lib/ogMeta";
 import type { LegalContent } from "@/types/legal";
 
 const legal = legalData as LegalContent;
@@ -22,10 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (locale !== "en") {
     return {};
   }
+  const title = "Privacy policy";
+  const description =
+    "Privacy policy for hannesduve.com — how personal data is collected, processed, and protected on this freelance portfolio website.";
   return {
-    title: "Privacy policy",
-    description:
-      "Privacy policy — how personal data is processed on this website.",
+    title,
+    description,
     alternates: {
       canonical: "/en/privacy/",
       languages: {
@@ -35,9 +38,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      title,
+      description,
       url: `${BASE}/en/privacy/`,
       locale: "en_US",
       type: "website",
+      images: localeOgImages("en"),
     },
   };
 }

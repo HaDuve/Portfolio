@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
+    "site-audit-check": "node scripts/site-audit-check.mjs",
     "deploy": "cd .. && bash scripts/deploy-remote.sh"
   },
   "dependencies": {
