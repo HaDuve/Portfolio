@@ -9,6 +9,7 @@ import {
   appEntwickelnSections,
 } from "@/data/appEntwickelnFreelancer";
 import { isLocale, type Locale } from "@/lib/i18n";
+import { localeOgImages } from "@/lib/ogMeta";
 import {
   freelanceLandingSections,
 } from "@/lib/serviceLandingSections";
@@ -17,33 +18,27 @@ import type { Profile } from "@/types/content";
 const BASE = "https://hannesduve.com";
 const p = profile as Profile;
 
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return [{ locale: "de" }];
+}
+
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: l } = await params;
-  if (!isLocale(l)) {
+  if (!isLocale(l) || l !== "de") {
     return {};
   }
   const locale = l;
-  const isEn = locale === "en";
-  const meta = isEn
-    ? appEntwickelnFreelancerMeta.en
-    : appEntwickelnFreelancerMeta.de;
+  const meta = appEntwickelnFreelancerMeta.de;
 
-  const canonical = isEn
-    ? "/en/freelance-app-development/"
-    : "/de/app-entwickeln-freelancer/";
+  const canonical = "/de/app-entwickeln-freelancer/";
 
   return {
     title: meta.title,
     description: meta.description,
-    robots: isEn
-      ? {
-          index: false,
-          follow: true,
-          googleBot: { index: false, follow: true },
-        }
-      : undefined,
     alternates: {
       canonical,
       languages: {
@@ -56,8 +51,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: meta.title,
       description: meta.description,
       url: `${BASE}${canonical}`,
-      locale: isEn ? "en_US" : "de_DE",
+      locale: "de_DE",
       type: "website",
+      images: localeOgImages(locale),
     },
     twitter: {
       card: "summary_large_image",
@@ -69,15 +65,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function AppEntwickelnFreelancerPage({ params }: Props) {
   const { locale: l } = await params;
-  if (!isLocale(l)) {
+  if (!isLocale(l) || l !== "de") {
     notFound();
   }
   const locale = l as Locale;
-  const isEn = locale === "en";
-  const copy = isEn ? appEntwickelnSections.en : appEntwickelnSections.de;
-  const faq = isEn
-    ? appEntwickelnFreelancerFaq.en
-    : appEntwickelnFreelancerFaq.de;
+  const copy = appEntwickelnSections.de;
+  const faq = appEntwickelnFreelancerFaq.de;
 
   return (
     <>
@@ -96,7 +89,7 @@ export default async function AppEntwickelnFreelancerPage({ params }: Props) {
         cta={{
           title: copy.ctaTitle,
           body: copy.ctaBody,
-          buttonLabel: isEn ? "Book a 30-minute call" : "Gespräch buchen (30 Min.)",
+          buttonLabel: "Gespräch buchen (30 Min.)",
         }}
       />
     </>

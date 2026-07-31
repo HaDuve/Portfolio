@@ -26,10 +26,13 @@ describe("credibilityStripItems", () => {
       "https://apps.apple.com/de/app/wikifolio/id6476974452",
     );
     expect(en["wikifolio"].href).toBe(
-      "https://apps.apple.com/app/wikifolio/id6476974452",
+      "https://apps.apple.com/us/app/wikifolio/id6476974452",
     );
     expect(de["budget-for-nomads"].href).toBe(
-      "https://apps.apple.com/app/budget-for-nomads/id6446042796",
+      "https://apps.apple.com/de/app/budget-for-nomads/id6446042796",
+    );
+    expect(en["budget-for-nomads"].href).toBe(
+      "https://apps.apple.com/us/app/budget-for-nomads/id6446042796",
     );
     expect(de["github"].href).toBe("https://github.com/HaDuve");
     expect(de["location"].href).toBeUndefined();

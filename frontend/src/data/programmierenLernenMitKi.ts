@@ -4,12 +4,12 @@ export const coachingMeta = {
   de: {
     title: "Programmieren lernen mit KI — Vibe Coding Coach",
     description:
-      "Vibe Coden mit Cursor oder Claude lernen: Programmieren mit KI, eigene App erstellen. 1:1 Coaching — ich coache beides, du nutzt deins. 60 € / 60 Min., kostenloses Erstgespräch.",
+      "Vibe Coden mit Cursor oder Claude lernen: Programmieren mit KI, eigene App erstellen. 1:1 Coaching, 60 € / 60 Min., gratis Erstgespräch.",
   },
   en: {
     title: "Vibe Coding Coach — learn AI tools & how to vibe code",
     description:
-      "Learn AI with Cursor or Claude: how to vibe code, build your own app. 1:1 coaching on whichever stack you use — 60 € / 60 min, free intro call.",
+      "Learn AI with Cursor or Claude: how to vibe code, build your own app. 1:1 coaching on your stack — 60 € / 60 min, free intro call.",
   },
 } as const;
 

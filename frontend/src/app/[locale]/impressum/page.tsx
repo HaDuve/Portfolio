@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import legalData from "@/data/legal.json";
 import { isLocale, localePath, type Locale } from "@/lib/i18n";
+import { localeOgImages } from "@/lib/ogMeta";
 import type { LegalContent } from "@/types/legal";
 
 const legal = legalData as LegalContent;
@@ -18,11 +19,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const locale = l;
   const isEn = locale === "en";
+  const title = isEn ? "Imprint" : "Impressum";
+  const description = isEn
+    ? "Legal notice (Impressum) for Hannes Duve — provider identification and contact details required under German law for this website."
+    : "Impressum von Hannes Duve — gesetzliche Anbieterkennzeichnung gemäß § 5 TMG und § 55 RStV für diese Website und Kontaktangaben.";
   return {
-    title: isEn ? "Imprint" : "Impressum",
-    description: isEn
-      ? "Legal notice and provider identification (Impressum)."
-      : "Impressum — Angaben gemäß § 5 TMG / § 55 RStV.",
+    title,
+    description,
     alternates: {
       canonical: `/${locale}/impressum/`,
       languages: {
@@ -32,9 +35,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      title,
+      description,
       url: `${BASE}/${locale}/impressum/`,
       locale: isEn ? "en_US" : "de_DE",
       type: "website",
+      images: localeOgImages(locale),
     },
   };
 }

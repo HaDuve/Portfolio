@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import legalData from "@/data/legal.json";
 import { localePath } from "@/lib/i18n";
+import { localeOgImages } from "@/lib/ogMeta";
 import type { LegalContent } from "@/types/legal";
 
 const legal = legalData as LegalContent;
@@ -22,10 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (locale !== "de") {
     return {};
   }
+  const title = "Datenschutz";
+  const description =
+    "Datenschutzerklärung von Hannes Duve — wie personenbezogene Daten auf dieser Website verarbeitet, gespeichert und geschützt werden.";
   return {
-    title: "Datenschutz",
-    description:
-      "Datenschutzerklärung — Verarbeitung personenbezogener Daten auf dieser Website.",
+    title,
+    description,
     alternates: {
       canonical: "/de/datenschutz/",
       languages: {
@@ -35,9 +38,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
+      title,
+      description,
       url: `${BASE}/de/datenschutz/`,
       locale: "de_DE",
       type: "website",
+      images: localeOgImages("de"),
     },
   };
 }
