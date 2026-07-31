@@ -152,7 +152,15 @@ function analyze(filePath, html) {
           path: rel,
           severity: "notice",
           message:
-            "Service.inLanguage is invalid on schema.org (use availableLanguage)",
+            "Service.inLanguage is invalid on schema.org (omit; language belongs on WebSite/FAQPage)",
+        });
+      }
+      if (type === "Service" && "availableLanguage" in node) {
+        failures.push({
+          path: rel,
+          severity: "notice",
+          message:
+            "Service.availableLanguage is invalid on schema.org (use ServiceChannel if needed)",
         });
       }
     }

@@ -12,10 +12,6 @@ export const SITE_JSON_LD_BASE = "https://hannesduve.com";
 
 export type JsonLdGraphNode = Record<string, unknown>;
 
-function schemaLanguage(locale: Locale): string {
-  return locale === "en" ? "en" : "de-DE";
-}
-
 function personJobTitle(locale: Locale): string {
   return locale === "en"
     ? "Freelance Senior Full-Stack and Mobile Developer"
@@ -141,7 +137,6 @@ export function collectSiteJsonLdIds(graph: JsonLdGraphNode[]): string[] {
 
 export function buildSiteJsonLdGraph(locale: Locale): JsonLdGraphNode[] {
   const p = profile as Profile;
-  const lang = schemaLanguage(locale);
   const freelanceId = `${SITE_JSON_LD_BASE}/#service-freelance`;
   const coachingId = `${SITE_JSON_LD_BASE}/#service-coaching`;
   const freelance = freelanceServiceCopy(locale);
@@ -178,7 +173,6 @@ export function buildSiteJsonLdGraph(locale: Locale): JsonLdGraphNode[] {
       name: freelance.name,
       description: freelance.description,
       url: `${SITE_JSON_LD_BASE}${devLandingPath(locale)}`,
-      availableLanguage: lang,
       provider: { "@id": `${SITE_JSON_LD_BASE}/#person` },
       areaServed: [
         { "@type": "Country", name: "Germany" },
@@ -199,7 +193,6 @@ export function buildSiteJsonLdGraph(locale: Locale): JsonLdGraphNode[] {
       name: coaching.name,
       description: coaching.description,
       url: `${SITE_JSON_LD_BASE}${coachingLandingPath(locale)}`,
-      availableLanguage: lang,
       provider: { "@id": `${SITE_JSON_LD_BASE}/#person` },
       offers: [coachingSessionOffer(locale, coachingId)],
     },
