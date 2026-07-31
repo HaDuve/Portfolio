@@ -37,3 +37,27 @@ hannesduve.com {
 		file_server
 	}
 }
+
+# HourDen invoices (static export + host API on :3001)
+hourden.hannesduve.com {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy host.docker.internal:3001
+	}
+
+	handle {
+		root * /var/www/hourden
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output file /var/log/caddy/hourden-access.log {
+			roll_size 50mb
+			roll_keep 12
+			roll_keep_for 8760h
+		}
+		format json
+	}
+}

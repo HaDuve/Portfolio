@@ -15,9 +15,13 @@ services:
     ports:
       - "80:80"
       - "443:443"
+    extra_hosts:
+      # Reach HourDen API (host-published :3001) from inside this container
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile
       - site_data:/var/www/html
+      - /var/www/hourden:/var/www/hourden:ro
       - caddy_data:/data
       - caddy_config:/config
       - caddy_logs:/var/log/caddy
