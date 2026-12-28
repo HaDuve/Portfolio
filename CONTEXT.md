@@ -82,6 +82,8 @@ _Day rate:_ the exported `240 €/Tag (4 h)` is **dropped** — a 4-hour "Tag" m
 
 **Site analytics (legitimate interest)** — App-server analytics processed under GDPR legitimate interest (not consent-based marketing tracking): first-party Click telemetry and access-log page counts to understand the Lead funnel. No analytics cookies; Scheduling clicks may include a **pseudonymous visitor key** (derived from a truncated or hashed IP) only to reduce duplicate or bot noise, not to profile individuals across sites.
 
+**Ads consent** — the visitor's answer to the question whether Google Ads may measure which ads lead to a Scheduling click. Kept in the browser (`ads-consent`), changeable from the footer. Without a yes, nothing from Google loads and no conversion is reported. Separate from Site analytics, which does not depend on it.
+
 **Analytics retention** — Site analytics records (click store and access logs used for the Lead funnel) are kept up to **12 months**, then deleted or rotated so older data is not retained.
 
 **Click telemetry ingestion** — the app server accepts Scheduling click events from the Site over HTTPS. Requests must come from the Site (origin/referrer checks), are rate-limited, and include a **site-issued ingest credential** embedded in the static site scripts so random internet clients cannot post arbitrary events. The credential deters automated noise; it is not end-user authentication.

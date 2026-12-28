@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Schibsted_Grotesk } from "next/font/google";
 import Script from "next/script";
+import { AdsConsent } from "@/components/AdsConsent";
 import { AhrefsAnalytics } from "@/components/AhrefsAnalytics";
-import { GoogleAdsTag } from "@/components/GoogleAdsTag";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/app/json-ld";
 import profile from "@/data/profile.json";
+import { googleAdsConfigured } from "@/lib/google-ads";
 import { isLocale, siteCopy, type Locale } from "@/lib/i18n";
 import { localeOgImages } from "@/lib/ogMeta";
 
@@ -117,7 +118,6 @@ export default async function LocaleLayout({ children, params }: Props) {
       suppressHydrationWarning
     >
       <head>
-        <GoogleAdsTag />
         <AhrefsAnalytics />
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
@@ -128,6 +128,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <Header locale={locale} schedulingUrl={profile.schedulingUrl} />
         {children}
         <Footer locale={locale} />
+        {googleAdsConfigured ? <AdsConsent locale={locale} /> : null}
       </body>
     </html>
   );

@@ -36,6 +36,12 @@ Scale: 14 / 16 / 18 / 22 / 28 / fluid 32–50 (`h-section`) / fluid 40–84 (`h-
 - Radius: 6 px for buttons and inner panes, 10 px for the demo ground, none on paper. The portrait is a cut-out standing on the yellow close.
 - No label above headings, no badges, no numbering on things that are not steps.
 
+## The ads question
+
+- One strip at the bottom of the page, set off by a line. It covers no footer link and blocks nothing.
+- "Ablehnen" and "Zustimmen" have the same size, weight and colour. No filled button and no marker here: neither answer is the proposed one.
+- The answer can be changed in the footer under "Cookie-Einstellungen".
+
 ## Motion
 
 - The Agent demo plays a request's steps after the visitor asked for it, then draws the marker. The first picture stands still.

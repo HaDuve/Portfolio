@@ -1,6 +1,8 @@
 import Link from "next/link";
 import profile from "@/data/profile.json";
+import { googleAdsConfigured } from "@/lib/google-ads";
 import { coachingLandingPath, datenschutzPath, impressumPath, type Locale } from "@/lib/i18n";
+import { AdsConsentSettings } from "./AdsConsent";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Footer({ locale }: { locale: Locale }) {
@@ -24,6 +26,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <Link href={datenschutzPath(locale)} className={link}>
           {de ? "Datenschutz" : "Privacy"}
         </Link>
+        {googleAdsConfigured ? <AdsConsentSettings locale={locale} /> : null}
         <ThemeToggle locale={locale} />
       </div>
     </footer>

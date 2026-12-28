@@ -8,7 +8,7 @@ import {
   sendSchedulingClick,
   type SchedulingPlacement,
 } from "@/lib/click-telemetry";
-import { shouldInterceptForGoogleAdsConversion } from "@/lib/google-ads";
+import { reportSchedulingConversion } from "@/lib/google-ads";
 import type { Locale } from "@/lib/i18n";
 
 type Props = {
@@ -38,20 +38,12 @@ export function SchedulingLink({
       target="_blank"
       rel="noopener noreferrer"
       className={className}
-      onClick={(event) => {
+      onClick={() => {
         sendSchedulingClick(
           buildSchedulingClickPayload(path, placement, locale),
         );
         onClick?.();
-
-        const conversionEnabled =
-          typeof window.gtag_report_conversion === "function";
-        if (
-          shouldInterceptForGoogleAdsConversion(event, conversionEnabled)
-        ) {
-          event.preventDefault();
-          window.gtag_report_conversion!(schedulingHref, true);
-        }
+        reportSchedulingConversion();
       }}
     >
       {children}
