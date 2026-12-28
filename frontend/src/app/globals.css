@@ -69,6 +69,15 @@
     scroll-padding-top: 5.5rem;
   }
 
+  /* While the ads question stands at the bottom, focused links stay clear of it. */
+  html:has([data-ads-question]) {
+    scroll-padding-bottom: 16rem;
+  }
+
+  [data-ads-question] * {
+    scroll-margin-bottom: -16rem;
+  }
+
   body {
     background: var(--bg);
     color: var(--fg);
