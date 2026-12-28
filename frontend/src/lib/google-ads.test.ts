@@ -77,8 +77,16 @@ describe("isModifiedClick", () => {
   });
 
   it("skips modified or non-primary clicks", () => {
-    expect(isModifiedClick({ button: 0, metaKey: true })).toBe(true);
-    expect(isModifiedClick({ button: 1, metaKey: false })).toBe(true);
+    const plainClick = {
+      defaultPrevented: false,
+      button: 0,
+      metaKey: false,
+      ctrlKey: false,
+      shiftKey: false,
+      altKey: false,
+    };
+    expect(isModifiedClick({ ...plainClick, metaKey: true })).toBe(true);
+    expect(isModifiedClick({ ...plainClick, button: 1 })).toBe(true);
   });
 });
 
