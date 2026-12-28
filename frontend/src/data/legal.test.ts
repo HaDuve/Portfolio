@@ -9,7 +9,7 @@ describe("legal.json privacy disclosures", () => {
   });
 
   it("bases Google Ads on consent, and says how to withdraw it", () => {
-    const google = (text: string) => text.slice(text.indexOf("Google Ads ("), text.indexOf("Ahrefs Web Analytics:"));
+    const google = (text: string) => text.slice(text.indexOf("Google Ads ("), text.search(/Lokale Einstellungen|Local settings/));
     const de = google(legal.datenschutzDe);
     const en = google(legal.datenschutzEn);
     expect(de).toContain("Art. 6 Abs. 1 lit. a DSGVO");
@@ -28,8 +28,7 @@ describe("legal.json privacy disclosures", () => {
     expect(JSON.stringify(legal)).not.toMatch(/\[|bitte ergänzen|Please add|prüfen lassen|lawyer/);
   });
 
-  it("documents Ahrefs Web Analytics in DE and EN", () => {
-    expect(legal.datenschutzDe).toContain("Ahrefs Web Analytics");
-    expect(legal.datenschutzEn).toContain("Ahrefs Web Analytics");
+  it("no longer names Ahrefs, which the site stopped loading", () => {
+    expect(JSON.stringify(legal)).not.toContain("Ahrefs");
   });
 });

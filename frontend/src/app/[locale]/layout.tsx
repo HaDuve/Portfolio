@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Schibsted_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { AdsConsent } from "@/components/AdsConsent";
-import { AhrefsAnalytics } from "@/components/AhrefsAnalytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/app/json-ld";
@@ -117,9 +116,6 @@ export default async function LocaleLayout({ children, params }: Props) {
       className={`${schibsted.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <AhrefsAnalytics />
-      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInit}
