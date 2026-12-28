@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
+  aiLandingPath,
+  appLandingPath,
   coachingLandingPath,
-  devLandingPath,
   getAlternateLocalePath,
 } from "./i18n";
 
@@ -71,13 +72,22 @@ describe("getAlternateLocalePath — no leading locale", () => {
   });
 });
 
-describe("devLandingPath", () => {
+describe("appLandingPath", () => {
   it("returns DE slug for de locale", () => {
-    expect(devLandingPath("de")).toBe("/de/app-entwickeln-freelancer/");
+    expect(appLandingPath("de")).toBe("/de/app-entwickeln-freelancer/");
   });
 
   it("returns EN slug for en locale", () => {
-    expect(devLandingPath("en")).toBe("/en/freelance-app-development/");
+    expect(appLandingPath("en")).toBe("/en/freelance-app-development/");
+  });
+});
+
+describe("aiLandingPath", () => {
+  it("returns the slug per locale and maps one to the other", () => {
+    expect(aiLandingPath("de")).toBe("/de/ki-integration-automatisierung/");
+    expect(aiLandingPath("en")).toBe("/en/ai-integration-automation/");
+    expect(getAlternateLocalePath(aiLandingPath("de"), "en")).toBe(aiLandingPath("en"));
+    expect(getAlternateLocalePath(aiLandingPath("en"), "de")).toBe(aiLandingPath("de"));
   });
 });
 

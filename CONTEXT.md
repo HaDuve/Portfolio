@@ -2,21 +2,26 @@
 
 ## Site
 
-**hannesduve.com** — Hannes Duve's personal portfolio and freelance service site. A static Next.js export served by Caddy. Bilingual: DE (primary, default) and EN.
+**hannesduve.com** — Hannes Duve's personal site. Presents Hannes as an **AI engineer**; offers **AI integration, automation and apps**. Coaching stays available but in the background (ADR-0006). A static Next.js export served by Caddy. Bilingual: DE (primary, default) and EN.
 
-**Home page** — the primary page; it both routes and closes. Structure: Hero → Freelance Lane → Coaching Lane → Skills → Contact. Unlike the old hub model (two bare tiles that bounced visitors away), the home now shows real substance per offering and can convert on the page itself. Landing Pages still exist for SEO depth and deep links. (Supersedes the routing-hub model in ADR-0002.)
-_Avoid_: Hub, landing page (when referring to the home)
+**Home page** — the primary page; it shows the work and closes. Structure: Hero with Agent demo → Document demo → Model trial → Project stage → Prices → Contact proposal. Landing Pages exist for depth and search.
+_Avoid_: Hub, lane, landing page (when referring to the home)
 
-**Lane** — a full home-page section dedicated to one offering, deep enough to convert on its own. Two lanes: the **Freelance Lane** (featured projects + rates strip + services grid) and the **Coaching Lane** (4-step timeline + inline FAQ). Replaces the old **Hub Block** (two link tiles). Each lane ends with its own CTA plus a "more →" link to the matching Landing Page.
-_Avoid_: Tile, Hub Block, card row
+**Agent demo** — the working approval flow in the Hero, rebuilt after the Baumfit agent with made-up data and scripted answers. Approve, decline, check and undo really run. A **request** leads to one of three outcomes: **proposed** (waits for the visitor), **approved** (done, can be undone), **stopped** (the app rejected it).
+_Avoid_: Chatbot, mockup
 
-**Project stage** — the deck of project posters in the Hero. Each poster is a **still** (headline plus phone screenshot) that turns into a **film** (short, silent screen recording with captions) when the visitor presses play. Shows shipped products only, with demo data, never client or user data.
+**Document demo** — the Ondojo example: one document, one slide, and the author's rule for what blue text means.
+
+**Model trial** — the measured comparison of four models on the same 26 tasks. Figures come from a real measurement and change only with a new one.
+
+**Automation example** — Hannes's own booking alert, retold on the AI integration page with a made-up booking. Labelled as built for their own use, not as client work.
+
+**Marker** — the highlighter stroke behind a word. Yellow means proposed, green approved, red stopped. Never decoration.
+
+**Contact proposal** — the yellow closing section on every page: the site proposes a call, the visitor decides.
+
+**Project stage** — the deck of project posters on the Home page and the app landing page. Each poster is a **still** (headline plus phone screenshot) that turns into a **film** (short, silent screen recording with captions) when the visitor presses play. Shows shipped products only, with demo data, never client or user data.
 _Avoid_: Carousel, proof shots, slider
-
-**Services Section** — four service cards (Web & web apps, Mobile apps, Backend & Cloud, Quality & ops) with one tight sentence each, living **inside the Freelance Lane**. Tone anchor: **production-grade quality, stable, reliable** (German-engineering register). Both offerings share one philosophy — durable, maintainable software — so the Freelance Lane no longer disparages "vibe coding"; it positions freelance work as high-quality, dependable engineering.
-_Avoid in copy_: "weggeworfen", "trägt"/"tragen" (rejected wording)
-
-**Credibility strip** — a lightweight trust element drawing only on real proof: shipped products (wikifolio, Budget for Nomads on the App Store), GitHub, Bremen / DACH, senior years. Not fabricated testimonials. A real **Testimonials** section is deferred until genuine quotes exist.
 
 **Vibe Coding** — building software with AI tools (Cursor + Claude). Canonical usage: **"Vibe Coding" as the marketing hook, "Programmieren mit KI" / "Coding with AI" as the plain-language explainer**. Framed positively for the Coaching product: building with AI *and* keeping it maintainable.
 
@@ -28,12 +33,13 @@ Current landing pages:
 
 | Service | DE slug | EN slug |
 | --- | --- | --- |
+| AI integration & automation | `/de/ki-integration-automatisierung/` | `/en/ai-integration-automation/` |
 | App & web development (freelancer) | `/de/app-entwickeln-freelancer/` | `/en/freelance-app-development/` |
 | AI coding coaching | `/de/programmieren-lernen-mit-ki/` | `/en/vibe-coding-coach/` |
 
 ## Audiences
 
-**SME Client** — a small or medium-sized business in the DACH region (DE/AT/CH) looking to hire Hannes as a freelance developer. Primary audience for the app/web landing page.
+**SME Client** — a small or medium-sized business in the DACH region (DE/AT/CH) looking to hire Hannes for AI integration, automation or an app. Primary audience for those landing pages.
 
 **Vibe Coding Beginner** — a non-technical or semi-technical person who wants to build software products using AI tools (Claude, Cursor, etc.) with little or no prior programming background. Primary audience for the coaching landing page.
 
@@ -41,12 +47,14 @@ Current landing pages:
 
 ## Products
 
+**AI Integration & Automation** — project-based engagement where Hannes builds AI into the client's existing software or automates a recurring workflow, with undo for entries and approval before anything is sent or paid. Same Offering Ladder as Freelance Development.
+
 **Freelance Development** — project-based or hourly engagement where Hannes builds web apps (Next.js), mobile apps (React Native/Expo), and backends (Node.js, PostgreSQL, Supabase) for SME Clients. Priced transparently on the Site: a visible **hourly rate** as the unit anchor, plus an **Offering Ladder** so a visitor can ballpark a whole product.
 
 **Offering Ladder** — three engagement tiers presented as **"ab/from" baselines** (not fixed quotes — scope varies too much) with a typical timeframe, and a one-line note that app vs web vs backend shifts the estimate. One ladder, not a per-type price matrix. Public **hourly rate 60 €/h** is the unit anchor.
-- **Micro-MVP / Prototyp** — one core flow, clickable and real. ~1–2 weeks. **ab 1.200 €**
-- **MVP / launch-ready** — auth, data, deploy/store-ready product. ~4–8 weeks. **ab 4.800 €**
-- **Laufende Entwicklung / Full Product** — ongoing build + support. **ab 1.200 €/Monat** (retainer); 60 €/h applies.
+- **Prototyp / Prototype** — one core flow, clickable and real. ~1–2 weeks. **ab 1.200 €**
+- **Fertige Version / Finished version** — auth, data, deploy/store-ready product. ~4–8 weeks. **ab 4.800 €**
+- **Weiterentwicklung / Ongoing work** — ongoing build + support. **ab 1.200 €/Monat** (retainer); 60 €/h applies.
 
 _Day rate:_ the exported `240 €/Tag (4 h)` is **dropped** — a 4-hour "Tag" misleads (an SME reader assumes ~8 h) and undercuts the senior positioning.
 
@@ -60,11 +68,11 @@ _Day rate:_ the exported `240 €/Tag (4 h)` is **dropped** — a 4-hour "Tag" m
 
 **Logged page view** — a Page view counted from an access-log entry for a content page path (Home page or Landing Page, per locale). Asset and non-page requests are excluded when building funnel totals.
 
-**Scheduling click** — a visitor activates a link that opens Calendly to book the free 30-minute intro call (same URL for Freelance Development and Coaching Session). Counted separately from whether they complete a booking on Calendly. Recorded together with the page URL and an offering-aware **placement** label (e.g. `hero-freelance` on the Home page, `cta` on a Landing Page). Captured in the browser at click time and sent to first-party **click telemetry** before the visitor leaves for Calendly.
+**Scheduling click** — a visitor activates a link that opens Calendly to book the free 30-minute intro call (same URL for Freelance Development and Coaching Session). Counted separately from whether they complete a booking on Calendly. Recorded together with the page URL and an offering-aware **placement** label (e.g. `hero-freelance`). Captured in the browser at click time and sent to first-party **click telemetry** before the visitor leaves for Calendly.
 
 **Click telemetry** — first-party recording of Scheduling clicks only (not page views). Distinct from access-log-based page views.
 
-**Placement** — which booking control on a page produced a Scheduling click. **Offering-aware**: on the dual-lane home, placements encode both location and offering intent (`header`, `hero-freelance`, `hero-coaching`, `lane-freelance`, `lane-coaching`, `contact-freelance`, `contact-coaching`); Landing Pages use `cta`. Lets the Lead funnel split Freelance vs Coaching intent, and still roll up to page totals. (Extends ADR-0003's click payload shape.)
+**Placement** — which booking control on a page produced a Scheduling click. **Offering-aware**: `hero-` or `contact-` plus `freelance` or `coaching`, on the Home page and on Landing Pages. Only the header on the Home page stays plain (`header`), because there the offering is unknown. AI and app work both count as `freelance`; the page path tells them apart. Older records also contain `lane-*`, `mobile-*` and `cta`. (Extends ADR-0003's click payload shape.)
 
 **App-server analytics** — Lead funnel measurement entirely on the host that serves the Site (no separate database server). Scheduling clicks are kept in a **click store** on that host; Logged page views are derived on demand from the **access log**, not pre-aggregated in the click store.
 

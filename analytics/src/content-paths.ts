@@ -2,6 +2,8 @@
 export const FUNNEL_CONTENT_PATHS = [
   "/de/",
   "/en/",
+  "/de/ki-integration-automatisierung/",
+  "/en/ai-integration-automation/",
   "/de/app-entwickeln-freelancer/",
   "/en/freelance-app-development/",
   "/de/programmieren-lernen-mit-ki/",

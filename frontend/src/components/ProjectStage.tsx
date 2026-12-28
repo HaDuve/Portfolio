@@ -171,7 +171,7 @@ type PosterProps = {
 function Poster({ project, copy, offset, onSelect, onFilming }: PosterProps) {
   const isActive = offset === 0;
   return (
-    <article
+    <section
       id={`stage-panel-${project.id}`}
       role="tabpanel"
       aria-labelledby={`stage-tab-${project.id}`}
@@ -192,7 +192,7 @@ function Poster({ project, copy, offset, onSelect, onFilming }: PosterProps) {
           onFilming={onFilming}
         />
       </div>
-    </article>
+    </section>
   );
 }
 
@@ -304,7 +304,11 @@ function PosterFront({
           type="button"
           className={styles.play}
           onClick={toggle}
-          aria-label={`${state === "running" ? copy.pause : copy.play}: ${project.name}`}
+          aria-label={
+            state === "running"
+              ? `${copy.pause}: ${project.name}`
+              : `${state === "failed" ? copy.failed : copy.play} ${formatDuration(film.seconds)}, ${project.name}`
+          }
         >
           <span className={styles.playDisc} aria-hidden>
             <svg viewBox="0 0 64 64" className={styles.ring}>
@@ -319,7 +323,7 @@ function PosterFront({
             </svg>
           </span>
           <span className={styles.playLabel} aria-hidden>
-            {state === "failed" ? copy.failed : copy.play}
+            {state === "failed" ? copy.failed : copy.play}{" "}
             <span className={styles.playTime}>{formatDuration(film.seconds)}</span>
           </span>
         </button>

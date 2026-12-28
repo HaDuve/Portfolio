@@ -15,16 +15,16 @@ function nodesByType(
 }
 
 describe("buildSiteJsonLdGraph — Person", () => {
-  it("uses a German jobTitle for DE", () => {
+  it("presents an AI engineer in DE", () => {
     const person = nodeById(buildSiteJsonLdGraph("de"), "https://hannesduve.com/#person");
     expect(person?.["@type"]).toBe("Person");
     expect(person?.name).toBe("Hannes Duve");
-    expect(person?.jobTitle).toMatch(/Entwickler/);
+    expect(person?.jobTitle).toBe("AI Engineer (freiberuflich)");
   });
 
-  it("uses an English jobTitle for EN", () => {
+  it("presents an AI engineer in EN", () => {
     const person = nodeById(buildSiteJsonLdGraph("en"), "https://hannesduve.com/#person");
-    expect(person?.jobTitle).toMatch(/Developer/);
+    expect(person?.jobTitle).toBe("Freelance AI Engineer");
   });
 
   it.each<Locale>(["de", "en"])(
@@ -42,16 +42,17 @@ describe("buildSiteJsonLdGraph — Person", () => {
 
 describe("buildSiteJsonLdGraph — Service", () => {
   it.each<Locale>(["de", "en"])(
-    "emits freelance and coaching services without invalid language props for %s",
+    "emits agent, app and coaching services without invalid language props for %s",
     (locale) => {
       const graph = buildSiteJsonLdGraph(locale);
       const services = nodesByType(graph, "Service");
-      expect(services).toHaveLength(2);
+      expect(services).toHaveLength(3);
       for (const service of services) {
         // schema.org Service accepts neither inLanguage nor availableLanguage
         expect(service.inLanguage).toBeUndefined();
         expect(service.availableLanguage).toBeUndefined();
       }
+      expect(nodeById(graph, "https://hannesduve.com/#service-ai")?.name).toBeTruthy();
       expect(
         nodeById(graph, "https://hannesduve.com/#service-freelance")?.name,
       ).toBeTruthy();
@@ -64,9 +65,9 @@ describe("buildSiteJsonLdGraph — Service", () => {
 
 describe("buildSiteJsonLdGraph — Offer", () => {
   function offerPrices(graph: ReturnType<typeof buildSiteJsonLdGraph>): number[] {
-    const offers = graph.flatMap((n) =>
-      n["@type"] === "Service" ? (n.offers as { price: string }[]) : [],
-    );
+    const offers = graph
+      .flatMap((n) => (n["@type"] === "Service" ? (n.offers as { price?: string }[]) : []))
+      .filter((offer) => offer.price !== undefined);
     return offers.map((o) => Number(o.price));
   }
 
@@ -84,8 +85,9 @@ describe("buildSiteJsonLdGraph — Offer", () => {
       ].sort((a, b) => a - b);
       expect(prices).toEqual(expected);
       for (const offer of graph.flatMap((n) =>
-        n["@type"] === "Service" ? (n.offers as { priceCurrency: string }[]) : [],
+        n["@type"] === "Service" ? (n.offers as { price?: string; priceCurrency?: string }[]) : [],
       )) {
+        if (offer.price === undefined) continue;
         expect(offer.priceCurrency).toBe("EUR");
       }
     },
@@ -113,6 +115,15 @@ describe("buildSiteJsonLdGraph — graph integrity", () => {
       expect(new Set(ids).size).toBe(ids.length);
     },
   );
+
+  it("points agent offers at offers that exist", () => {
+    const graph = buildSiteJsonLdGraph("de");
+    const ids = collectSiteJsonLdIds(graph);
+    const agents = nodeById(graph, "https://hannesduve.com/#service-ai");
+    for (const offer of agents?.offers as { "@id": string }[]) {
+      expect(ids).toContain(offer["@id"]);
+    }
+  });
 
   it("does not emit a legacy single #service node", () => {
     const graph = buildSiteJsonLdGraph("de");

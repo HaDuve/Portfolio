@@ -1,14 +1,14 @@
 {
   "name": "Hannes Duve",
-  "taglineDe": "React Native, TypeScript und Full-Stack für Web- und Mobile-Produkte",
-  "taglineEn": "React Native, TypeScript, and full-stack delivery for web and mobile products",
-  "bioDe": "Ich entwickle Mobile-Apps mit React Native und TypeScript (unter anderem wikifolio und die Eigenproduktion Budget for Nomads) sowie Web-Apps mit Next.js, Cloud-Backends und AWS. Schwerpunkte: klare UX, testbare Architektur, CI/CD und Zusammenarbeit mit Produkt, Design und Backend. Ideal für KMU und Teams, die Senior-Level brauchen und flexibel mit einem Freelancer statt einer Agentur planen.",
-  "bioEn": "I build mobile apps with React Native and TypeScript (including wikifolio and my own Budget for Nomads release) plus Next.js web apps, cloud backends, and AWS where it fits. Focus areas are clear UX, testable architecture, CI/CD, and close work with product, design, and backend. A strong fit for SMEs and teams that want senior-level work with flexible freelance collaboration instead of an agency retainer.",
-  "locationDe": "Bremen · Remote · DACH & EU",
-  "locationEn": "Bremen · Remote · DACH & EU",
   "schedulingUrl": "https://calendly.com/hannes-duve-pbqa/30min",
   "social": [
-    { "label": "GitHub", "href": "https://github.com/HaDuve" },
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/hannes-duve/" }
+    {
+      "label": "GitHub",
+      "href": "https://github.com/HaDuve"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/hannes-duve/"
+    }
   ]
 }

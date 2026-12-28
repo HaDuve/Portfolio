@@ -23,8 +23,11 @@ On Apple Silicon, `next build` without `--webpack` may fail (Turbopack native bi
 ## Edit content
 
 - Profile & social: `frontend/src/data/profile.json`
-- Projects: `frontend/src/data/projects.json`
-- Skills: `frontend/src/data/skills.json`
+- Home copy: `frontend/src/lib/homeCopy.ts`
+- Landing pages: `frontend/src/data/{ai,app,coaching}Landing.ts`
+- Prices: `frontend/src/lib/offeringLadder.ts`
+- Project stage: `frontend/src/lib/projectStage.ts`
+- Share images: open `frontend/scripts/og-card.html?lang=de` at 1200×630, save as `frontend/public/og-de.png` (same for `en`)
 
 ## Deploy on VM1 (app server)
 

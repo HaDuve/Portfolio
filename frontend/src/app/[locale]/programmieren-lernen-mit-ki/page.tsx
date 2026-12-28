@@ -1,25 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FaqJsonLd } from "@/components/FaqJsonLd";
-import { ServiceLandingPage } from "@/components/ServiceLandingPage";
-import profile from "@/data/profile.json";
-import {
-  coachingFaq,
-  coachingMeta,
-  coachingSections,
-} from "@/data/programmierenLernenMitKi";
-import { isLocale, type Locale } from "@/lib/i18n";
-import { localeOgImages } from "@/lib/ogMeta";
-import {
-  COACHING_TOOL_LABELS,
-  coachingLandingSections,
-} from "@/lib/serviceLandingSections";
-import type { Profile } from "@/types/content";
-
-const BASE = "https://hannesduve.com";
-const p = profile as Profile;
+import { LandingPage } from "@/components/LandingPage";
+import { PromptExample } from "@/components/PromptExample";
+import { coachingLanding } from "@/data/coachingLanding";
+import { coachingLandingPath } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/ogMeta";
 
 export const dynamic = "force-static";
+
+const copy = coachingLanding.de;
 
 export function generateStaticParams() {
   return [{ locale: "de" }];
@@ -28,75 +17,26 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale: l } = await params;
-  if (!isLocale(l) || l !== "de") {
-    return {};
-  }
-
-  const meta = coachingMeta.de;
-
-  return {
-    title: meta.title,
-    description: meta.description,
-    alternates: {
-      canonical: "/de/programmieren-lernen-mit-ki/",
-      languages: {
-        "de-DE": "/de/programmieren-lernen-mit-ki/",
-        en: "/en/vibe-coding-coach/",
-        "x-default": "/de/programmieren-lernen-mit-ki/",
-      },
-    },
-    openGraph: {
-      title: meta.title,
-      description: meta.description,
-      url: `${BASE}/de/programmieren-lernen-mit-ki/`,
-      locale: "de_DE",
-      type: "website",
-      images: localeOgImages("de"),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: meta.title,
-      description: meta.description,
-    },
-  };
+  const { locale } = await params;
+  if (locale !== "de") return {};
+  return pageMetadata({
+    locale,
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    path: coachingLandingPath(locale),
+    alternates: { de: coachingLandingPath("de"), en: coachingLandingPath("en") },
+  });
 }
 
-export default async function ProgrammierenLernenMitKiPage({ params }: Props) {
-  const { locale: l } = await params;
-  if (!isLocale(l)) {
-    notFound();
-  }
-  if (l !== "de") {
-    notFound();
-  }
-
-  const locale = l as Locale;
-  const copy = coachingSections.de;
-  const faq = coachingFaq.de;
-
+export default async function Page({ params }: Props) {
+  const { locale } = await params;
+  if (locale !== "de") notFound();
   return (
-    <>
-      <FaqJsonLd items={faq} locale="de" />
-      <ServiceLandingPage
-        locale={locale}
-        schedulingUrl={p.schedulingUrl}
-        eyebrow={copy.eyebrow}
-        h1={copy.h1}
-        lead={copy.lead}
-        sections={coachingLandingSections(copy)}
-        scopeTitle={copy.scopeTitle}
-        scopeExamples={copy.scopeExamples}
-        faq={faq}
-        variant="coaching"
-        toolLabels={COACHING_TOOL_LABELS}
-        priceNote={`Preis: ${copy.price}`}
-        cta={{
-          title: copy.ctaTitle,
-          body: copy.ctaBody,
-          buttonLabel: "Kostenloses Erstgespräch buchen (30 Min.)",
-        }}
-      />
-    </>
+    <LandingPage
+      locale={locale}
+      offering="coaching"
+      copy={copy}
+      beside={<PromptExample locale={locale} />}
+    />
   );
 }

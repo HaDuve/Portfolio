@@ -1,7 +1,7 @@
-import type { FaqItem } from "@/data/appEntwickelnFreelancer";
+import type { FaqItem } from "@/data/landing";
 import type { Locale } from "./i18n";
 
-export function buildFaqJsonLdPayload(items: FaqItem[], locale: Locale) {
+export function buildFaqJsonLdPayload(items: readonly FaqItem[], locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

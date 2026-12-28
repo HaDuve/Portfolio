@@ -5,26 +5,23 @@ export type HomeSeoCopy = {
   title: string;
 };
 
-/** Owner-validated primary head terms (issue #35, Google Keyword Planner). */
-export const homePrimaryKeyword: { de: string; en: string } = {
-  de: "App Entwickler",
-  en: "App Developer",
+/** Head term since the move to AI engineering (ADR-0006). Not yet checked in Keyword Planner. */
+export const homePrimaryKeyword: Record<Locale, string> = {
+  de: "AI Engineer",
+  en: "AI Engineer",
 };
 
-/**
- * Meta descriptions targeted at Ahrefs 120–160 char band
- * (too short <120, too long >160).
- */
+/** Descriptions stay within the 120 to 160 characters Ahrefs asks for. */
 const homeSeoCopy: Record<Locale, HomeSeoCopy> = {
   de: {
-    title: `${homePrimaryKeyword.de} — Hannes Duve (DACH)`,
+    title: `${homePrimaryKeyword.de} für KI-Integration und Apps | Hannes Duve`,
     description:
-      "Senior App Entwickler: Mobile, Web & Backend (Next.js, Expo). App-Entwicklung-Kosten ab 60 €/h. Remote für KMU — Coaching, eigene App erstellen.",
+      "AI Engineer aus Bremen: Ich baue KI in deine Software ein, automatisiere Abläufe und entwickle Apps. Prototyp ab 1.200 €, Erstgespräch kostenlos.",
   },
   en: {
-    title: `${homePrimaryKeyword.en} — Hannes Duve (DACH & EU)`,
+    title: `${homePrimaryKeyword.en} for integration, automation and apps | Hannes Duve`,
     description:
-      "Freelance app developer for mobile, web & backend — Next.js, Expo, Node. From €60/h. Remote for DACH & EU — or coaching to build your own app.",
+      "Freelance AI engineer in Bremen: I integrate AI into your software, automate workflows and build apps. Prototypes from €1,200, the intro call is free.",
   },
 };
 

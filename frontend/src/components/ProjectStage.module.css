@@ -157,8 +157,7 @@
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.3;
@@ -172,8 +171,8 @@
 .headline {
   margin-top: 0.7rem;
   max-width: 12.5em;
-  font-family: var(--font-display-serif), serif;
-  font-size: calc(var(--poster-h) * 0.058);
+  font-size: calc(var(--poster-h) * 0.05);
+  font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.012em;
   text-wrap: balance;
@@ -185,8 +184,8 @@
 .chapter {
   position: absolute;
   inset: 2.95rem 1.6rem auto;
-  font-family: var(--font-display-serif), serif;
-  font-size: calc(var(--poster-h) * 0.038);
+  font-size: calc(var(--poster-h) * 0.034);
+  font-weight: 700;
   line-height: 1.1;
   text-align: center;
   text-wrap: balance;
@@ -352,7 +351,6 @@
 
 .playTime {
   margin-top: 0.1rem;
-  font-family: var(--font-geist-mono), monospace;
   font-size: 0.75rem;
   font-weight: 400;
   font-variant-numeric: tabular-nums;

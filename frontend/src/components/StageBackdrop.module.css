@@ -22,7 +22,7 @@
 .glyphBack,
 .glyphFront {
   position: absolute;
-  font-family: var(--font-display-serif), serif;
+  font-weight: 800;
   line-height: 0.7;
   transition: transform 1600ms var(--glide);
 }

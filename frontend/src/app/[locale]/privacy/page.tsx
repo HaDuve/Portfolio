@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LegalPage } from "@/components/LegalPage";
 import legalData from "@/data/legal.json";
-import { localePath } from "@/lib/i18n";
 import { localeOgImages } from "@/lib/ogMeta";
 import type { LegalContent } from "@/types/legal";
 
@@ -54,20 +53,5 @@ export default async function PrivacyPage({ params }: Props) {
     notFound();
   }
 
-  return (
-    <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-      <Link
-        href={localePath("en")}
-        className="font-mono text-sm text-muted underline-offset-4 transition hover:text-foreground hover:underline"
-      >
-        ← Home
-      </Link>
-      <h1 className="font-display mt-8 text-3xl text-foreground">
-        Privacy policy
-      </h1>
-      <div className="mt-8 whitespace-pre-wrap text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-        {legal.datenschutzEn}
-      </div>
-    </main>
-  );
+  return <LegalPage title="Privacy" body={legal.datenschutzEn} />;
 }

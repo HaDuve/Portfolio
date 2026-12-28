@@ -1,7 +1,7 @@
 # ADR-0004: Home page is a dual-lane closer, not a routing hub
 
 ## Status
-Accepted — supersedes ADR-0002
+Superseded by ADR-0006 (supersedes ADR-0002)
 
 ## Context
 ADR-0002 made the home a router: hero → two bare hub tiles → services → projects → skills → contact, on the theory that two distinct audiences (SME Clients, Vibe Coding Beginners) should be bounced to landing pages fast. In practice two empty tiles show no substance, and a solo freelancer converts better by demonstrating real work up front.

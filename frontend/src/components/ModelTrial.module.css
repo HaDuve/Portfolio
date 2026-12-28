@@ -1,0 +1,100 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.4;
+}
+
+.table th {
+  text-align: left;
+}
+
+.table thead th {
+  padding-block: 0.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.table tbody tr {
+  border-top: 1px solid var(--border);
+}
+
+.table tbody :is(th, td) {
+  padding-block: 1.125rem;
+}
+
+.table :is(th, td) + :is(th, td) {
+  padding-left: 1.75rem;
+}
+
+.table tbody th {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.passed {
+  width: 50%;
+}
+
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(26, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.tasks i {
+  height: 1.5rem;
+  background: var(--fg);
+}
+
+.tasks i[data-missed] {
+  background: var(--mark-stop);
+}
+
+.count {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 47.99rem) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.125rem;
+  }
+
+  .table tbody :is(th, td),
+  .table :is(th, td) + :is(th, td) {
+    padding: 0;
+  }
+
+  .table tbody :is(th, .passed) {
+    width: auto;
+    grid-column: 1 / -1;
+  }
+
+  .table td[data-label] {
+    font-size: 1rem;
+  }
+
+  .table td[data-label]::before {
+    color: var(--muted);
+    content: attr(data-label) ": ";
+  }
+
+  .tasks {
+    gap: 2px;
+  }
+}
