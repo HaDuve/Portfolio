@@ -6,8 +6,7 @@ import {
   offeringTier,
   type OfferingTierId,
 } from "./offeringLadder";
-
-export const SITE_JSON_LD_BASE = "https://hannesduve.com";
+import { SITE_HOST, SITE_NAME, SITE_URL } from "./site";
 
 export type JsonLdGraphNode = Record<string, unknown>;
 
@@ -71,7 +70,7 @@ function hourlyOffer(locale: Locale): JsonLdGraphNode {
   const price = offeringBaselineEur.hourly;
   return {
     "@type": "Offer",
-    "@id": `${SITE_JSON_LD_BASE}/#offer-hourly`,
+    "@id": `${SITE_URL}/#offer-hourly`,
     name: ladder.hourlyRate,
     price: String(price),
     priceCurrency: "EUR",
@@ -95,7 +94,7 @@ function tierOffer(
   const isMonthly = tierId === "ongoing";
   return {
     "@type": "Offer",
-    "@id": `${SITE_JSON_LD_BASE}/#offer-${tierId}`,
+    "@id": `${SITE_URL}/#offer-${tierId}`,
     name: tier.label,
     price: String(price),
     priceCurrency: "EUR",
@@ -117,7 +116,7 @@ function coachingSessionOffer(locale: Locale, serviceId: string): JsonLdGraphNod
   const priceLabel = isEn ? "100 € / 60 min" : "100 € / 60 Min.";
   return {
     "@type": "Offer",
-    "@id": `${SITE_JSON_LD_BASE}/#offer-coaching-session`,
+    "@id": `${SITE_URL}/#offer-coaching-session`,
     name: isEn ? "60 min coaching session" : "60-Min.-Coaching-Session",
     price: String(price),
     priceCurrency: "EUR",
@@ -153,9 +152,9 @@ export function collectSiteJsonLdIds(graph: JsonLdGraphNode[]): string[] {
 
 export function buildSiteJsonLdGraph(locale: Locale): JsonLdGraphNode[] {
   const p = profile;
-  const aiId = `${SITE_JSON_LD_BASE}/#service-ai`;
-  const freelanceId = `${SITE_JSON_LD_BASE}/#service-freelance`;
-  const coachingId = `${SITE_JSON_LD_BASE}/#service-coaching`;
+  const aiId = `${SITE_URL}/#service-ai`;
+  const freelanceId = `${SITE_URL}/#service-freelance`;
+  const coachingId = `${SITE_URL}/#service-coaching`;
   const ai = aiServiceCopy(locale);
   const freelance = freelanceServiceCopy(locale);
   const coaching = coachingServiceCopy(locale);
@@ -168,35 +167,36 @@ export function buildSiteJsonLdGraph(locale: Locale): JsonLdGraphNode[] {
   return [
     {
       "@type": "Person",
-      "@id": `${SITE_JSON_LD_BASE}/#person`,
+      "@id": `${SITE_URL}/#person`,
       name: p.name,
-      url: `${SITE_JSON_LD_BASE}/${locale}/`,
-      image: `${SITE_JSON_LD_BASE}/hannes-duve.jpg`,
+      url: `${SITE_URL}/${locale}/`,
+      image: `${SITE_URL}/hannes-duve.jpg`,
       jobTitle: personJobTitle(locale),
       knowsLanguage: ["de", "en"],
       sameAs: p.social.map((s) => s.href),
     },
     {
       "@type": "WebSite",
-      "@id": `${SITE_JSON_LD_BASE}/#website`,
-      url: `${SITE_JSON_LD_BASE}/${locale}/`,
-      name: "Hannes Duve, AI Engineer",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/${locale}/`,
+      name: SITE_NAME,
+      alternateName: SITE_HOST,
       description: websiteDesc,
       inLanguage: locale === "en" ? ["en", "de-DE"] : ["de-DE", "en"],
-      publisher: { "@id": `${SITE_JSON_LD_BASE}/#person` },
+      publisher: { "@id": `${SITE_URL}/#person` },
     },
     {
       "@type": "Service",
       "@id": aiId,
       name: ai.name,
       description: ai.description,
-      url: `${SITE_JSON_LD_BASE}${aiLandingPath(locale)}`,
-      provider: { "@id": `${SITE_JSON_LD_BASE}/#person` },
+      url: `${SITE_URL}${aiLandingPath(locale)}`,
+      provider: { "@id": `${SITE_URL}/#person` },
       areaServed: AREA_SERVED,
       serviceType: ai.types,
       /* Same price list as app work, so the offers are referenced instead of repeated. */
       offers: (["micro-mvp", "mvp", "ongoing"] as const).map((tier) => ({
-        "@id": `${SITE_JSON_LD_BASE}/#offer-${tier}`,
+        "@id": `${SITE_URL}/#offer-${tier}`,
       })),
     },
     {
@@ -204,8 +204,8 @@ export function buildSiteJsonLdGraph(locale: Locale): JsonLdGraphNode[] {
       "@id": freelanceId,
       name: freelance.name,
       description: freelance.description,
-      url: `${SITE_JSON_LD_BASE}${appLandingPath(locale)}`,
-      provider: { "@id": `${SITE_JSON_LD_BASE}/#person` },
+      url: `${SITE_URL}${appLandingPath(locale)}`,
+      provider: { "@id": `${SITE_URL}/#person` },
       areaServed: AREA_SERVED,
       serviceType: freelance.types,
       offers: [
@@ -220,8 +220,8 @@ export function buildSiteJsonLdGraph(locale: Locale): JsonLdGraphNode[] {
       "@id": coachingId,
       name: coaching.name,
       description: coaching.description,
-      url: `${SITE_JSON_LD_BASE}${coachingLandingPath(locale)}`,
-      provider: { "@id": `${SITE_JSON_LD_BASE}/#person` },
+      url: `${SITE_URL}${coachingLandingPath(locale)}`,
+      provider: { "@id": `${SITE_URL}/#person` },
       offers: [coachingSessionOffer(locale, coachingId)],
     },
   ];

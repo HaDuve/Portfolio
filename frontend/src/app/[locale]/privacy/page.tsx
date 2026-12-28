@@ -3,11 +3,10 @@ import { notFound } from "next/navigation";
 import { LegalPage } from "@/components/LegalPage";
 import legalData from "@/data/legal.json";
 import { localeOgImages } from "@/lib/ogMeta";
+import { SITE_HOST, SITE_URL } from "@/lib/site";
 import type { LegalContent } from "@/types/legal";
 
 const legal = legalData as LegalContent;
-
-const BASE = "https://hannesduve.com";
 
 export const dynamic = "force-static";
 
@@ -24,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const title = "Privacy policy";
   const description =
-    "Privacy policy for hannesduve.com — how personal data is collected, processed, and protected on this freelance portfolio website.";
+    `Privacy policy for ${SITE_HOST} — how personal data is collected, processed, and protected on this freelance portfolio website.`;
   return {
     title,
     description,
@@ -39,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: `${BASE}/en/privacy/`,
+      url: `${SITE_URL}/en/privacy/`,
       locale: "en_US",
       type: "website",
       images: localeOgImages("en"),

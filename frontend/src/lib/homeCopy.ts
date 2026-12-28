@@ -23,9 +23,9 @@ export type HomeCopy = {
 
 const copy: Record<Locale, HomeCopy> = {
   de: {
-    headline: "Ich baue KI-Agenten, die fragen, bevor es ernst wird.",
+    headline: "Deine eigene KI, eingebaut in deine Arbeit.",
     subhead:
-      "Als AI Engineer baue ich KI in deine Software ein, automatisiere Abläufe und entwickle Apps. Was sich nicht zurückholen lässt, gibst du frei.",
+      "Sie nimmt dir Routine ab und fragt, bevor es ernst wird. Ich bin Hannes Duve, AI Engineer: Ich baue KI in deine Software ein, automatisiere Abläufe und entwickle Apps.",
     book: "Gespräch buchen",
     bookNote: "30 Minuten, kostenlos",
     matrix: {
@@ -72,9 +72,9 @@ const copy: Record<Locale, HomeCopy> = {
     },
   },
   en: {
-    headline: "I build AI agents that ask before it gets serious.",
+    headline: "Your own AI, built into the way you work.",
     subhead:
-      "As an AI engineer I integrate AI into your software, automate workflows and build apps. Whatever can’t be undone is yours to approve.",
+      "Nahtlos is German for seamless. The AI takes routine work off your hands and asks before it gets serious. I’m Hannes Duve, AI engineer: I integrate AI, automate workflows and build apps.",
     book: "Book a call",
     bookNote: "30 minutes, free",
     matrix: {

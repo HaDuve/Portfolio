@@ -1,19 +1,29 @@
-# Automatic HTTPS (Let's Encrypt). Point hannesduve.com A record to this server.
+# Automatic HTTPS (Let's Encrypt). Point the A records of nahtlos.ai and www.nahtlos.ai to this server.
+# hannesduve.com keeps its record for the redirect below.
 
-# One-hop HTTP → HTTPS (root goes straight to /de/ to avoid redirect chains).
+# One hop to the final address (root goes straight to /de/ to avoid redirect chains).
 # Do not redirect ACME HTTP-01 so cert renewal keeps working.
-http://hannesduve.com {
+(to_nahtlos) {
 	@root path /
-	redir @root https://hannesduve.com/de/ 308
+	redir @root https://nahtlos.ai/de/ 308
 
-	@httpsRedirect {
+	@page {
 		not path /
 		not path /.well-known/acme-challenge/*
 	}
-	redir @httpsRedirect https://hannesduve.com{uri} 308
+	redir @page https://nahtlos.ai{uri} 308
 }
 
-hannesduve.com {
+http://nahtlos.ai, http://www.nahtlos.ai, https://www.nahtlos.ai {
+	import to_nahtlos
+}
+
+# The address until the move to nahtlos.ai (ADR-0007). Same path on the new one, for links and search.
+http://hannesduve.com, https://hannesduve.com {
+	import to_nahtlos
+}
+
+nahtlos.ai {
 	root * /var/www/html
 	encode gzip zstd
 

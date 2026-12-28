@@ -1,4 +1,4 @@
-# Voice & Copy Rules — hannesduve.com
+# Voice & Copy Rules — nahtlos.ai
 
 How the Site speaks. Pair with `CONTEXT.md` (what terms mean) and `docs/design-system.md` (how it looks).
 
@@ -34,9 +34,9 @@ How the Site speaks. Pair with `CONTEXT.md` (what terms mean) and `docs/design-s
 
 ## Hero
 
-- **DE:** "Ich baue KI-Agenten, die fragen, bevor es ernst wird."
-- **EN:** "I build AI agents that ask before it gets serious."
-- One button: Gespräch buchen / Book a call. The subhead names the three offers: AI integration, automation, apps.
+- **DE:** "Deine eigene KI, eingebaut in deine Arbeit."
+- **EN:** "Your own AI, built into the way you work."
+- One button: Gespräch buchen / Book a call. The subhead keeps the promise ("fragt, bevor es ernst wird"), says who is behind Nahtlos and names the three offers: AI integration, automation, apps.
 
 ## Plain German over jargon
 

@@ -40,7 +40,7 @@ describe("buildSchedulingHref", () => {
     const url = new URL(href);
     expect(url.searchParams.get("utm_content")).toBe("cta");
     expect(url.searchParams.get("utm_medium")).toBe("/en/vibe-coding-coach/");
-    expect(url.searchParams.get("utm_source")).toBe("hannesduve.com");
+    expect(url.searchParams.get("utm_source")).toBe("nahtlos.ai");
   });
 
   it.each(INSTRUMENTED_SCHEDULING_CLICKS)(
@@ -49,7 +49,7 @@ describe("buildSchedulingHref", () => {
       const url = new URL(buildSchedulingHref(CALENDLY_BASE, path, placement));
       expect(url.searchParams.get("utm_content")).toBe(placement);
       expect(url.searchParams.get("utm_medium")).toBe(path);
-      expect(url.searchParams.get("utm_source")).toBe("hannesduve.com");
+      expect(url.searchParams.get("utm_source")).toBe("nahtlos.ai");
     },
   );
 });

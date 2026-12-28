@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n";
+import { SITE_NAME } from "./site";
 
 export type HomeSeoCopy = {
   description: string;
@@ -14,14 +15,14 @@ export const homePrimaryKeyword: Record<Locale, string> = {
 /** Descriptions stay within the 120 to 160 characters Ahrefs asks for. */
 const homeSeoCopy: Record<Locale, HomeSeoCopy> = {
   de: {
-    title: `${homePrimaryKeyword.de} für KI-Integration und Apps | Hannes Duve`,
+    title: `${homePrimaryKeyword.de} für KI-Integration und Apps | ${SITE_NAME}`,
     description:
-      "AI Engineer aus Bremen: Ich baue KI in deine Software ein, automatisiere Abläufe und entwickle Apps. Prototyp ab 1.500 €, Erstgespräch kostenlos.",
+      "Hannes Duve, AI Engineer: Ich baue KI in deine Software ein, automatisiere Abläufe und entwickle Apps. Prototyp ab 1.500 €, Erstgespräch kostenlos.",
   },
   en: {
-    title: `${homePrimaryKeyword.en} for integration, automation and apps | Hannes Duve`,
+    title: `${homePrimaryKeyword.en} for integration, automation and apps | ${SITE_NAME}`,
     description:
-      "Freelance AI engineer in Bremen: I integrate AI into your software, automate workflows and build apps. Prototypes from €1,500, the intro call is free.",
+      "Hannes Duve, AI engineer in Bremen: I integrate AI into your software, automate workflows and build apps. Prototypes from €1,500, the intro call is free.",
   },
 };
 

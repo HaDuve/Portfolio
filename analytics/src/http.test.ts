@@ -28,8 +28,8 @@ function mockRequest(
   req.method = overrides.method ?? "POST";
   req.url = overrides.url ?? "/api/events";
   req.headers = overrides.headers ?? {
-    origin: "https://hannesduve.com",
-    referer: "https://hannesduve.com/de/",
+    origin: "https://nahtlos.ai",
+    referer: "https://nahtlos.ai/de/",
     "x-analytics-ingest-key": SECRET,
   };
   req.socket = { remoteAddress: "203.0.113.10" } as IncomingMessage["socket"];
@@ -68,7 +68,7 @@ describe("createHttpHandler", () => {
       store,
       ingestSecret: SECRET,
       ipHashSalt: SALT,
-      allowedOrigins: ["https://hannesduve.com"],
+      allowedOrigins: ["https://nahtlos.ai"],
       rateLimitPerIp: 100,
       rateLimitWindowMs: 60_000,
     });
@@ -86,7 +86,7 @@ describe("createHttpHandler", () => {
     await handler(
       mockRequest({
         headers: {
-          origin: "https://hannesduve.com",
+          origin: "https://nahtlos.ai",
           "x-analytics-ingest-key": SECRET,
           "content-type": "application/json",
         },

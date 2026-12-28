@@ -1,4 +1,5 @@
 import { homeSeoMeta } from "./homeSeoMeta";
+import { SITE_URL } from "./site";
 
 export const locales = ["de", "en"] as const;
 export type Locale = (typeof locales)[number];
@@ -8,8 +9,6 @@ export const defaultLocale: Locale = "de";
 export function isLocale(value: string): value is Locale {
   return locales.includes(value as Locale);
 }
-
-const BASE = "https://hannesduve.com";
 
 /** Pages whose slug differs per language. Slugs are chosen per market, see ADR-0001 and ADR-0006. */
 export const LOCALIZED_SLUGS = {
@@ -57,7 +56,7 @@ export function datenschutzPath(locale: Locale): string {
 
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;
-  return `${BASE}${path.startsWith("/") ? path : `/${path}`}`;
+  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 export const siteCopy = {

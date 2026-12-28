@@ -28,7 +28,7 @@ let reload: ReturnType<typeof vi.fn>;
 function loadPage() {
   scripts = [];
   reload = vi.fn();
-  const location = { hostname: "hannesduve.com", reload };
+  const location = { hostname: "nahtlos.ai", reload };
   vi.stubGlobal("window", { location, addEventListener: vi.fn(), removeEventListener: vi.fn() });
   vi.stubGlobal("localStorage", storage);
   vi.stubGlobal("document", {

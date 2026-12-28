@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
+import { SITE_NAME } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Hannes Duve, AI Engineer",
-    short_name: "Hannes Duve",
+    name: SITE_NAME,
+    short_name: SITE_NAME,
     description: "KI-Integration, Automatisierung und Apps.",
     start_url: "/de/",
     display: "standalone",

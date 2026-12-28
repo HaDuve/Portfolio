@@ -16,14 +16,14 @@ function nodesByType(
 
 describe("buildSiteJsonLdGraph — Person", () => {
   it("presents an AI engineer in DE", () => {
-    const person = nodeById(buildSiteJsonLdGraph("de"), "https://hannesduve.com/#person");
+    const person = nodeById(buildSiteJsonLdGraph("de"), "https://nahtlos.ai/#person");
     expect(person?.["@type"]).toBe("Person");
     expect(person?.name).toBe("Hannes Duve");
     expect(person?.jobTitle).toBe("AI Engineer (freiberuflich)");
   });
 
   it("presents an AI engineer in EN", () => {
-    const person = nodeById(buildSiteJsonLdGraph("en"), "https://hannesduve.com/#person");
+    const person = nodeById(buildSiteJsonLdGraph("en"), "https://nahtlos.ai/#person");
     expect(person?.jobTitle).toBe("Freelance AI Engineer");
   });
 
@@ -32,7 +32,7 @@ describe("buildSiteJsonLdGraph — Person", () => {
     (locale) => {
       const person = nodeById(
         buildSiteJsonLdGraph(locale),
-        "https://hannesduve.com/#person",
+        "https://nahtlos.ai/#person",
       );
       expect(person?.inLanguage).toBeUndefined();
       expect(person?.knowsLanguage).toEqual(["de", "en"]);
@@ -52,12 +52,12 @@ describe("buildSiteJsonLdGraph — Service", () => {
         expect(service.inLanguage).toBeUndefined();
         expect(service.availableLanguage).toBeUndefined();
       }
-      expect(nodeById(graph, "https://hannesduve.com/#service-ai")?.name).toBeTruthy();
+      expect(nodeById(graph, "https://nahtlos.ai/#service-ai")?.name).toBeTruthy();
       expect(
-        nodeById(graph, "https://hannesduve.com/#service-freelance")?.name,
+        nodeById(graph, "https://nahtlos.ai/#service-freelance")?.name,
       ).toBeTruthy();
       expect(
-        nodeById(graph, "https://hannesduve.com/#service-coaching")?.name,
+        nodeById(graph, "https://nahtlos.ai/#service-coaching")?.name,
       ).toBeTruthy();
     },
   );
@@ -96,7 +96,7 @@ describe("buildSiteJsonLdGraph — Offer", () => {
   it("uses PriceSpecification for coaching (no MIN unitCode)", () => {
     const coaching = nodeById(
       buildSiteJsonLdGraph("de"),
-      "https://hannesduve.com/#service-coaching",
+      "https://nahtlos.ai/#service-coaching",
     );
     const offer = (coaching?.offers as { priceSpecification: Record<string, unknown> }[])[0];
     expect(offer.priceSpecification["@type"]).toBe("PriceSpecification");
@@ -119,7 +119,7 @@ describe("buildSiteJsonLdGraph — graph integrity", () => {
   it("points agent offers at offers that exist", () => {
     const graph = buildSiteJsonLdGraph("de");
     const ids = collectSiteJsonLdIds(graph);
-    const agents = nodeById(graph, "https://hannesduve.com/#service-ai");
+    const agents = nodeById(graph, "https://nahtlos.ai/#service-ai");
     for (const offer of agents?.offers as { "@id": string }[]) {
       expect(ids).toContain(offer["@id"]);
     }
@@ -127,6 +127,6 @@ describe("buildSiteJsonLdGraph — graph integrity", () => {
 
   it("does not emit a legacy single #service node", () => {
     const graph = buildSiteJsonLdGraph("de");
-    expect(nodeById(graph, "https://hannesduve.com/#service")).toBeUndefined();
+    expect(nodeById(graph, "https://nahtlos.ai/#service")).toBeUndefined();
   });
 });

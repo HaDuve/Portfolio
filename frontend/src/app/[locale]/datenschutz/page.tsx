@@ -3,11 +3,10 @@ import { notFound } from "next/navigation";
 import { LegalPage } from "@/components/LegalPage";
 import legalData from "@/data/legal.json";
 import { localeOgImages } from "@/lib/ogMeta";
+import { SITE_URL } from "@/lib/site";
 import type { LegalContent } from "@/types/legal";
 
 const legal = legalData as LegalContent;
-
-const BASE = "https://hannesduve.com";
 
 export const dynamic = "force-static";
 
@@ -39,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: `${BASE}/de/datenschutz/`,
+      url: `${SITE_URL}/de/datenschutz/`,
       locale: "de_DE",
       type: "website",
       images: localeOgImages("de"),

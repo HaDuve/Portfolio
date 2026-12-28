@@ -1,4 +1,4 @@
-# Design System: hannesduve.com
+# Design System: nahtlos.ai
 
 Web-design and interaction source of truth. Pair with `voice.md` (copy) and `CONTEXT.md` (terms). Tokens live in `frontend/src/app/globals.css`.
 

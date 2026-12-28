@@ -2,7 +2,7 @@
 
 ## Site
 
-**hannesduve.com** — Hannes Duve's personal site. Presents Hannes as an **AI engineer**; offers **AI integration, automation and apps**. Coaching stays available but in the background (ADR-0006). A static Next.js export served by Caddy. Bilingual: DE (primary, default) and EN.
+**nahtlos.ai** — the Site of **Nahtlos**, the name Hannes Duve works under as a freelancer (ADR-0007). `hannesduve.com` redirects here page by page. Presents Hannes as an **AI engineer**; offers **AI integration, automation and apps**. Coaching stays available but in the background (ADR-0006). A static Next.js export served by Caddy. Bilingual: DE (primary, default) and EN.
 
 **Home page** — the primary page; it shows the work and closes. Structure: Hero with Agent demo → Document demo → Model trial → Project stage → Prices → Contact proposal. Landing Pages exist for depth and search.
 _Avoid_: Hub, lane, landing page (when referring to the home)
