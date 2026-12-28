@@ -2,7 +2,7 @@
 
 ## Goal
 
-- **Lighthouse SEO** passes on **both** `hannesduve.com/de` and `hannesduve.com/en` (title, meta description, canonical, crawlable links, valid `robots`, hreflang).
+- **Lighthouse SEO** passes on **both** `nahtlos.ai/de` and `nahtlos.ai/en` (title, meta description, canonical, crawlable links, valid `robots`, hreflang).
 - **Impressum** and **Datenschutz** as **real, indexable URLs** (not only a slide-over).
 
 ## Architecture
@@ -14,7 +14,7 @@
 
 ## Metadata (per locale)
 
-- **`generateMetadata`** in `app/[locale]/layout.tsx` (or per-route): distinct `title`, `description`, `openGraph`/`twitter` (`locale` / `alternateLocale`), `alternates.canonical` = `https://hannesduve.com/{locale}`.
+- **`generateMetadata`** in `app/[locale]/layout.tsx` (or per-route): distinct `title`, `description`, `openGraph`/`twitter` (`locale` / `alternateLocale`), `alternates.canonical` = `https://nahtlos.ai/{locale}`.
 - **`alternates.languages`** (`hreflang`): `de` → `de-DE` (and optionally `de-AT`, `de-CH` if you keep DACH targeting), `en` → `en`, **`x-default` → `/de`** (confirmed).
 - **`metadataBase`** unchanged; OG images: either one shared asset with neutral copy or **locale-specific** `opengraph-image` under `app/[locale]/` if you want distinct share text.
 

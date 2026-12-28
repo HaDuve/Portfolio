@@ -107,7 +107,7 @@ deploy_n8n_stack
 echo "Deploy finished."
 REMOTE
 
-echo "Done. Site: https://hannesduve.com"
+echo "Done. Site: https://nahtlos.ai"
 if [[ "$DEPLOY_N8N" == "1" ]]; then
   echo "n8n: ${REMOTE_N8N_DIR} (127.0.0.1:5678 — SSH tunnel for UI)"
 fi

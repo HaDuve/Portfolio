@@ -12,12 +12,13 @@ import {
   localePath,
   type Locale,
 } from "@/lib/i18n";
+import { SITE_NAME } from "@/lib/site";
 import { SchedulingLink } from "./SchedulingLink";
 
 const copy = {
   de: {
     nav: "Hauptnavigation",
-    home: "Hannes Duve, Startseite",
+    home: `${SITE_NAME}, Startseite`,
     ai: "KI-Integration",
     apps: "Apps",
     prices: "Preise",
@@ -29,7 +30,7 @@ const copy = {
   },
   en: {
     nav: "Main navigation",
-    home: "Hannes Duve, home",
+    home: `${SITE_NAME}, home`,
     ai: "AI integration",
     apps: "Apps",
     prices: "Prices",
@@ -110,7 +111,7 @@ export function Header({ locale, schedulingUrl }: { locale: Locale; schedulingUr
           aria-label={t.home}
           className="mr-auto whitespace-nowrap py-3 text-read font-extrabold tracking-tight md:mr-0"
         >
-          Hannes Duve
+          {SITE_NAME}
         </Link>
         <nav aria-label={t.nav} className="mr-auto hidden gap-7 text-ui md:flex">
           {links.map((item) => (

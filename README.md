@@ -33,7 +33,7 @@ On Apple Silicon, `next build` without `--webpack` may fail (Turbopack native bi
 
 **Policy:** deploy only code that is **merged to `main` on GitHub** (after PR review). The deploy script pulls `origin/main` on the server; it does not rsync your laptop or deploy feature branches.
 
-**Assumptions:** Ubuntu 22.04, Docker Engine + Compose v2, ports 80/443 open, DNS A record for `hannesduve.com` → server IP.
+**Assumptions:** Ubuntu 22.04, Docker Engine + Compose v2, ports 80/443 open, DNS A records for `nahtlos.ai` and `www.nahtlos.ai` → server IP. `hannesduve.com` keeps its A record: Caddy redirects it page by page (ADR-0007), and `hourden.hannesduve.com` still serves HourDen.
 
 ### One-command deploy (from your laptop)
 
@@ -200,10 +200,6 @@ npm run funnel-report -- --from 2026-05-22 --to 2026-05-22 \
 ```
 
 Parser and report logic are covered by Vitest in `analytics/` (`access-log-parser`, `funnel-report`, `funnel-report-cli`).
-
-### Optional `www`
-
-Add a CNAME from `www` to `hannesduve.com`, then add a site block in `caddy/Caddyfile` for `www.hannesduve.com` with `redir` to the apex or duplicate `root` / `file_server`.
 
 ## VM2 (database)
 

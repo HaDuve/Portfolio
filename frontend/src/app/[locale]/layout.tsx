@@ -10,6 +10,7 @@ import profile from "@/data/profile.json";
 import { googleAdsConfigured } from "@/lib/google-ads";
 import { isLocale, siteCopy, type Locale } from "@/lib/i18n";
 import { localeOgImages } from "@/lib/ogMeta";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** Its capital I has serifs: "KI" and "AI" never read as "Kl" and "Al". */
 const schibsted = Schibsted_Grotesk({
@@ -56,10 +57,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: {
       default: copy.title,
-      template: "%s · Hannes Duve",
+      template: `%s · ${SITE_NAME}`,
     },
     description: copy.description,
-    metadataBase: new URL("https://hannesduve.com"),
+    metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: `/${locale}/`,
       languages: {
@@ -84,8 +85,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: copy.title,
       description: copy.description,
-      url: `https://hannesduve.com/${locale}/`,
-      siteName: "Hannes Duve",
+      url: `${SITE_URL}/${locale}/`,
+      siteName: SITE_NAME,
       locale: isEn ? "en_US" : "de_DE",
       alternateLocale: isEn
         ? ["de_DE", "de_AT", "de_CH"]

@@ -1,4 +1,4 @@
-# SEO Content Strategy — hannesduve.com
+# SEO Content Strategy — nahtlos.ai
 
 Content/keyword strategy. Plumbing (locale routing, slugs, sitemap, hreflang, OG) lives in `frontend/SEO-LOCALE-PLAN.md`.
 

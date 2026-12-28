@@ -7,7 +7,7 @@ import { IngestService, type IngestRequest } from "./ingest.js";
 
 const SECRET = "test-ingest-secret";
 const SALT = "test-ip-salt";
-const ALLOWED = ["https://hannesduve.com"];
+const ALLOWED = ["https://nahtlos.ai"];
 
 function req(
   overrides: Partial<IngestRequest> & { body?: Record<string, unknown> } = {},
@@ -16,8 +16,8 @@ function req(
   return {
     method: "POST",
     clientIp: "203.0.113.10",
-    origin: "https://hannesduve.com",
-    referer: "https://hannesduve.com/de/",
+    origin: "https://nahtlos.ai",
+    referer: "https://nahtlos.ai/de/",
     ingestKey: SECRET,
     body: body ?? {
       type: "scheduling_click",
@@ -81,7 +81,7 @@ describe("IngestService", () => {
     const result = ingest.handle(
       req({
         origin: undefined,
-        referer: "https://hannesduve.com.evil.example/de/",
+        referer: "https://nahtlos.ai.evil.example/de/",
       }),
     );
     expect(result).toMatchObject({ ok: false, status: 403 });
@@ -91,7 +91,7 @@ describe("IngestService", () => {
     const result = ingest.handle(
       req({
         origin: undefined,
-        referer: "https://hannesduve.com/en/freelance-app-development/",
+        referer: "https://nahtlos.ai/en/freelance-app-development/",
       }),
     );
     expect(result).toEqual({ ok: true, status: 204 });

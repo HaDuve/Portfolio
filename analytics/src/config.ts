@@ -18,7 +18,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AnalyticsConfi
   }
 
   const allowedOrigins = (env.ANALYTICS_ALLOWED_ORIGINS ??
-    "https://hannesduve.com")
+    "https://nahtlos.ai")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);

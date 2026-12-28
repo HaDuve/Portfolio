@@ -6,7 +6,7 @@
 # Server-only env (create .env on the VM, never commit):
 #   ANALYTICS_INGEST_SECRET=...
 #   ANALYTICS_IP_HASH_SALT=...
-# Optional: ANALYTICS_ALLOWED_ORIGINS=https://hannesduve.com
+# Optional: ANALYTICS_ALLOWED_ORIGINS=https://nahtlos.ai
 
 services:
   caddy:
@@ -37,7 +37,7 @@ services:
       ANALYTICS_INGEST_SECRET: ${ANALYTICS_INGEST_SECRET:?set on server}
       ANALYTICS_IP_HASH_SALT: ${ANALYTICS_IP_HASH_SALT:?set on server}
       ANALYTICS_DB_PATH: /data/clicks.sqlite
-      ANALYTICS_ALLOWED_ORIGINS: ${ANALYTICS_ALLOWED_ORIGINS:-https://hannesduve.com}
+      ANALYTICS_ALLOWED_ORIGINS: ${ANALYTICS_ALLOWED_ORIGINS:-https://nahtlos.ai}
     volumes:
       - analytics_data:/data
 

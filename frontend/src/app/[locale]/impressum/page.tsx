@@ -4,11 +4,10 @@ import { LegalPage } from "@/components/LegalPage";
 import legalData from "@/data/legal.json";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { localeOgImages } from "@/lib/ogMeta";
+import { SITE_URL } from "@/lib/site";
 import type { LegalContent } from "@/types/legal";
 
 const legal = legalData as LegalContent;
-
-const BASE = "https://hannesduve.com";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: `${BASE}/${locale}/impressum/`,
+      url: `${SITE_URL}/${locale}/impressum/`,
       locale: isEn ? "en_US" : "de_DE",
       type: "website",
       images: localeOgImages(locale),
