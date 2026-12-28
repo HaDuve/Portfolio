@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { AgentDemo } from "@/components/AgentDemo";
 import { ContactProposal } from "@/components/ContactProposal";
 import { KeepWords } from "@/components/KeepWords";
-import { MatrixDemo } from "@/components/MatrixDemo";
 import { ModelTrial } from "@/components/ModelTrial";
 import { projectPriceRows, PriceList } from "@/components/PriceList";
 import { ProjectStage } from "@/components/ProjectStage";
+import { BaumfitReplay } from "@/components/replay/BaumfitReplay";
+import { OndojoReplay } from "@/components/replay/OndojoReplay";
 import { SchedulingLink } from "@/components/SchedulingLink";
 import profile from "@/data/profile.json";
 import { homeCopy } from "@/lib/homeCopy";
@@ -13,7 +13,6 @@ import { aiLandingPath, appLandingPath, coachingLandingPath, type Locale } from 
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = homeCopy(locale);
-  const { matrix } = t;
   const offers = [
     { ...t.prices.offers.ai, href: aiLandingPath(locale) },
     { ...t.prices.offers.automation, href: `${aiLandingPath(locale)}#automation` },
@@ -42,22 +41,18 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <section id="work" className="wrap mt-10">
-        <AgentDemo locale={locale} />
-      </section>
+      <div id="work" className="wrap mt-14">
+        <BaumfitReplay locale={locale} />
+      </div>
 
-      <section aria-labelledby="matrix-title" className="wrap mt-24 sm:mt-36">
-        <h2 id="matrix-title" className="h-section max-w-[24ch]">
-          <KeepWords text={matrix.title} />
+      <section id="ondojo" aria-labelledby="ondojo-title" className="wrap mt-24 sm:mt-36">
+        <h2 id="ondojo-title" className="h-section max-w-[24ch]">
+          <KeepWords text={t.ondojo.title} />
         </h2>
-        <p className="mt-5 max-w-[62ch] text-read">{matrix.body}</p>
+        <p className="mt-5 max-w-[62ch] text-read">{t.ondojo.body}</p>
         <div className="mt-10">
-          <MatrixDemo locale={locale} />
+          <OndojoReplay locale={locale} />
         </div>
-        <p className="mt-10 max-w-[62ch] text-read">
-          {matrix.checkBefore} <span className="mark mark-stop">{matrix.checkMark}</span>.{" "}
-          {matrix.checkAfter}
-        </p>
       </section>
 
       <section aria-labelledby="trial-title" className="wrap mt-24 sm:mt-36">

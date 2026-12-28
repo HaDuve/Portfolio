@@ -14,7 +14,7 @@ How the Site speaks. Pair with `CONTEXT.md` (what terms mean) and `docs/design-s
 - **AI integration and automation:** say what it does, what it may do alone and what it asks for. Name the limits, including when AI is not worth it.
 - **Apps:** app and server work, with AI or without. Never as the lesser choice.
 - **Coaching** (in the background, own page): **Vibe Coding** owned positively: build with AI and keep control.
-- Claims come with something to try, a measured figure or a date. No claim that a client product is live unless it is.
+- Claims come with something to see or try, a measured figure or a date. No claim that a client product is live unless it is.
 
 ## Terminology
 

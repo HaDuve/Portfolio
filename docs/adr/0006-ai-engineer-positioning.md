@@ -1,7 +1,7 @@
 # ADR-0006: The site presents an AI engineer, app development stays on offer
 
 ## Status
-Accepted. Supersedes ADR-0004.
+Accepted. Supersedes ADR-0004. ADR-0008 replaces the agent demo and the rule on client interfaces.
 
 ## Context
 Hannes now presents as an AI engineer. The proof is the agent in Baumfit and the AI in the Ondojo session editor. Regular app and server development continues and should stay easy to find. The dual-lane home gave app work and coaching equal weight and said nothing about agents.
