@@ -7,7 +7,7 @@ export type HomeCopy = {
   subhead: string;
   book: string;
   bookNote: string;
-  matrix: { title: string; body: string; checkBefore: string; checkMark: string; checkAfter: string };
+  ondojo: { title: string; body: string };
   trial: { title: string; body: string };
   apps: { title: string; body: string; more: string };
   prices: {
@@ -28,13 +28,9 @@ const copy: Record<Locale, HomeCopy> = {
       "Sie nimmt dir Routine ab und fragt, bevor es ernst wird. Ich bin Hannes Duve, AI Engineer: Ich baue KI in deine Software ein, automatisiere Abläufe und entwickle Apps.",
     book: "Gespräch buchen",
     bookNote: "30 Minuten, kostenlos",
-    matrix: {
-      title: "Aus einem Word-Dokument wird eine Lernsession",
-      body: "Für Ondojo habe ich die KI im Session-Editor gebaut. Autorinnen ziehen ihr Dokument in den Chat, die KI setzt daraus Folien zusammen. Den Text schreibt sie nicht ab, sie zeigt nur auf die Absätze. So bleibt er Wort für Wort, wie er war.",
-      checkBefore: "Verweist sie auf etwas, das es nicht gibt,",
-      checkMark: "kommt das nicht durch",
-      checkAfter:
-        "Der Editor schickt den Fehler ans Modell zurück, und es versucht es noch einmal. Die Autorin sieht nur, was geprüft ist.",
+    ondojo: {
+      title: "Ondojo: Lern-App für die eigenen Stärken",
+      body: "Die Lerneinheiten schreiben Autorinnen in Word. Die KI, die ich in den Editor gebaut habe, macht daraus fertige Slides und lässt jeden Satz, wie er war.",
     },
     trial: {
       title: "Welches Modell? Das messe ich",
@@ -77,13 +73,9 @@ const copy: Record<Locale, HomeCopy> = {
       "Nahtlos is German for seamless. The AI takes routine work off your hands and asks before it gets serious. I’m Hannes Duve, AI engineer: I integrate AI, automate workflows and build apps.",
     book: "Book a call",
     bookNote: "30 minutes, free",
-    matrix: {
-      title: "A Word document becomes a learning session",
-      body: "For Ondojo I built the AI inside the session editor. Authors drop their document into the chat and the AI assembles slides from it. It doesn’t copy the text, it only points at the paragraphs. So every word stays the way it was written.",
-      checkBefore: "If it refers to something that doesn’t exist, that",
-      checkMark: "doesn’t get through",
-      checkAfter:
-        "The editor sends the error back to the model, which tries again. The author only sees what passed the check.",
+    ondojo: {
+      title: "Ondojo: a learning app for your own strengths",
+      body: "Authors write the lessons in Word. The AI I built into the editor turns them into finished slides and leaves every sentence the way it was.",
     },
     trial: {
       title: "Which model? I measure that",

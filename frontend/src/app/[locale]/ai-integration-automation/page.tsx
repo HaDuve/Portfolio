@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AgentDemo } from "@/components/AgentDemo";
 import { AutomationExample } from "@/components/AutomationExample";
 import { LandingPage } from "@/components/LandingPage";
+import { BaumfitReplay } from "@/components/replay/BaumfitReplay";
 import { aiLanding } from "@/data/aiLanding";
 import { aiLandingPath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/ogMeta";
@@ -37,7 +37,7 @@ export default async function Page({ params }: Props) {
       locale={locale}
       offering="build"
       copy={copy}
-      below={<AgentDemo locale={locale} />}
+      below={<BaumfitReplay locale={locale} />}
       example={(className) => <AutomationExample locale={locale} className={className} />}
     />
   );

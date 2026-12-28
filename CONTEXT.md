@@ -4,13 +4,11 @@
 
 **nahtlos.ai** — the Site of **Nahtlos**, the name Hannes Duve works under as a freelancer (ADR-0007). `hannesduve.com` redirects here page by page. Presents Hannes as an **AI engineer**; offers **AI integration, automation and apps**. Coaching stays available but in the background (ADR-0006). A static Next.js export served by Caddy. Bilingual: DE (primary, default) and EN.
 
-**Home page** — the primary page; it shows the work and closes. Structure: Hero with Agent demo → Document demo → Model trial → Project stage → Prices → Contact proposal. Landing Pages exist for depth and search.
+**Home page** — the primary page; it shows the work and closes. Structure: Hero with Baumfit Replay → Ondojo Replay → Model trial → Project stage → Prices → Contact proposal. Landing Pages exist for depth and search.
 _Avoid_: Hub, lane, landing page (when referring to the home)
 
-**Agent demo** — the working approval flow in the Hero, rebuilt after the Baumfit agent with made-up data and scripted answers. Approve, decline, check and undo really run. A **request** leads to one of three outcomes: **proposed** (waits for the visitor), **approved** (done, can be undone), **stopped** (the app rejected it).
+**Replay** — a short scene of an agent at work in a client app, rebuilt from that app's real interface with made-up data: a prompt is typed, the agent thinks, the agent acts. The visitor watches and cannot use it. There are two: **Baumfit Replay** (tree changed, quote written, agent asks before sending) and **Ondojo Replay** (Word document becomes three slides).
 _Avoid_: Chatbot, mockup
-
-**Document demo** — the Ondojo example: one document, one slide, and the author's rule for what blue text means.
 
 **Model trial** — the measured comparison of four models on the same 26 tasks. Figures come from a real measurement and change only with a new one.
 

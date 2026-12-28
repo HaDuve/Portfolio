@@ -11,7 +11,7 @@ Web-design and interaction source of truth. Pair with `voice.md` (copy) and `CON
 | Token | Light | Dark | For |
 |---|---|---|---|
 | `--bg` | `oklch(100% 0 0)` | `oklch(20% 0.016 265)` | page |
-| `--surface` | `oklch(96.4% 0.004 255)` | `oklch(25.5% 0.018 265)` | the demo's ground, slides |
+| `--surface` | `oklch(96.4% 0.004 255)` | `oklch(25.5% 0.018 265)` | slides |
 | `--fg` | `oklch(21% 0.02 265)` | `oklch(95.5% 0.004 260)` | text and every action |
 | `--muted` | `oklch(45% 0.018 262)` | `oklch(74% 0.014 262)` | secondary text |
 | `--border` | `oklch(87% 0.008 260)` | `oklch(36% 0.018 263)` | lines |
@@ -33,7 +33,7 @@ Scale: 14 / 16 / 18 / 22 / 28 / fluid 32–50 (`h-section`) / fluid 40–84 (`h-
 
 - Container `wrap`, 78rem. Groups are held by space and single lines, not by cards.
 - One filled button leads. The header's booking button appears only once the page's own has scrolled away.
-- Radius: 6 px for buttons and inner panes, 10 px for the demo ground, none on paper. The portrait is a cut-out standing on the yellow close.
+- Radius: 6 px for buttons and inner panes, 10 px for a Replay's window, none on paper. The portrait is a cut-out standing on the yellow close.
 - No label above headings, no badges, no numbering on things that are not steps.
 
 ## The ads question
@@ -42,10 +42,17 @@ Scale: 14 / 16 / 18 / 22 / 28 / fluid 32–50 (`h-section`) / fluid 40–84 (`h-
 - "Ablehnen" and "Zustimmen" have the same size, weight and colour. No filled button and no marker here: neither answer is the proposed one.
 - The answer can be changed in the footer under "Cookie-Einstellungen".
 
+## Replays
+
+- The window is rebuilt from the client app's own components: its colours, typeface, icons and words. Nothing in it follows this site's tokens, and nothing in it can be used.
+- Above it: the app's name, what it is for, what the agent does. Three sentences at most. Below it: that it is rebuilt and that the data is made up.
+- One story per Replay, 15 seconds or so, and it ends on the result. An agent that asks before it sends ends on that question.
+- The window is hidden from assistive technology. The same story follows as a list in words.
+
 ## Motion
 
-- The Agent demo plays a request's steps after the visitor asked for it, then draws the marker. The first picture stands still.
-- The Project stage moves on swipe, click, arrow keys and play. No autoplay. A still must be the film's exact first frame.
+- A Replay plays once, when its lower part comes into view: prompt, thinking, actions. It pauses out of view, holds its last picture and has one button to pause or play again. With `prefers-reduced-motion` the last picture is there from the start.
+- The Project stage moves on swipe, click, arrow keys and play. It never starts by itself. A still must be the film's exact first frame.
 - No scroll effects, no smooth-scroll library, no intro. `prefers-reduced-motion` turns the rest off.
 - **Budget:** mobile Lighthouse Performance ≥ 90.
 

@@ -1,0 +1,55 @@
+.replay {
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+}
+
+/* The apps are light. Their window stays light on the dark page. */
+.window {
+  container-type: inline-size;
+  color-scheme: light;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  user-select: none;
+  cursor: default;
+}
+
+/* The replay starts when the line you type in is on screen. */
+.start {
+  position: absolute;
+  bottom: 4.5rem;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.control {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fg);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.control:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
