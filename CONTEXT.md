@@ -51,14 +51,14 @@ Current landing pages:
 
 **Freelance Development** — project-based or hourly engagement where Hannes builds web apps (Next.js), mobile apps (React Native/Expo), and backends (Node.js, PostgreSQL, Supabase) for SME Clients. Priced transparently on the Site: a visible **hourly rate** as the unit anchor, plus an **Offering Ladder** so a visitor can ballpark a whole product.
 
-**Offering Ladder** — three engagement tiers presented as **"ab/from" baselines** (not fixed quotes — scope varies too much) with a typical timeframe, and a one-line note that app vs web vs backend shifts the estimate. One ladder, not a per-type price matrix. Public **hourly rate 60 €/h** is the unit anchor.
-- **Prototyp / Prototype** — one core flow, clickable and real. ~1–2 weeks. **ab 1.200 €**
-- **Fertige Version / Finished version** — auth, data, deploy/store-ready product. ~4–8 weeks. **ab 4.800 €**
-- **Weiterentwicklung / Ongoing work** — ongoing build + support. **ab 1.200 €/Monat** (retainer); 60 €/h applies.
+**Offering Ladder** — three engagement tiers presented as **"ab/from" baselines** (not fixed quotes — scope varies too much) with a typical timeframe, and a one-line note that app vs web vs backend shifts the estimate. One ladder, not a per-type price matrix. Public **hourly rate 100 €/h** is the unit anchor.
+- **Prototyp / Prototype** — one core flow, clickable and real. ~4–8 working days. **ab 1.500 €**
+- **Fertige Version / Finished version** — auth, data, deploy/store-ready product. ~3–6 weeks. **ab 6.000 €**
+- **Weiterentwicklung / Ongoing work** — ongoing build + support. **ab 1.500 €/Monat** (retainer); 100 €/h applies.
 
 _Day rate:_ the exported `240 €/Tag (4 h)` is **dropped** — a 4-hour "Tag" misleads (an SME reader assumes ~8 h) and undercuts the senior positioning.
 
-**Coaching Session** — a 1:1 video call where Hannes guides a Vibe Coding Beginner or Software Engineer through building their project using AI coding tools. Lead tool: Cursor. Underlying AI: Claude. Primary outcome: the client leaves unblocked on their specific project and with a repeatable workflow they can use independently. Price: 60 € for 60 minutes. Entry point: free 30-minute intro call via Calendly (same link as Freelance Development) to align on goals before the first paid session.
+**Coaching Session** — a 1:1 video call where Hannes guides a Vibe Coding Beginner or Software Engineer through building their project using AI coding tools. Lead tool: Cursor. Underlying AI: Claude. Primary outcome: the client leaves unblocked on their specific project and with a repeatable workflow they can use independently. Price: 100 € for 60 minutes. Entry point: free 30-minute intro call via Calendly (same link as Freelance Development) to align on goals before the first paid session.
 
 ## Measurement
 

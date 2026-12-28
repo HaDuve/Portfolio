@@ -21,7 +21,7 @@ Content/keyword strategy. Plumbing (locale routing, slugs, sitemap, hreflang, OG
 Existing: `json-ld.tsx`, `FaqJsonLd`. Add:
 - **Person** — Hannes Duve (jobTitle per locale).
 - **Service** — one per offering (AI Integration & Automation, Freelance Development, Coaching).
-- **Offer / priceSpecification** — from the **Offering Ladder** (Micro-MVP, MVP, Laufende Entwicklung) once numbers land; hourly rate + coaching 60 €/60 min. Eligible for rich results.
+- **Offer / priceSpecification** — from the **Offering Ladder** (Micro-MVP, MVP, Laufende Entwicklung) once numbers land; hourly rate + coaching 100 €/60 min. Eligible for rich results.
 - **FAQPage** — from expanded landing-page FAQs.
 
 ## Long-form content — invest

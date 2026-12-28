@@ -64,7 +64,7 @@ const copy: Record<Locale, HomeCopy> = {
       },
       pricesTitle: "Das kostet es",
       coachingBefore: "Du willst selbst bauen? Eine Stunde",
-      coachingLink: "Coaching kostet 60 €",
+      coachingLink: "Coaching kostet 100 €",
     },
     contact: {
       title: "Zeig mir, was dir jeden Tag Zeit stiehlt",
@@ -113,7 +113,7 @@ const copy: Record<Locale, HomeCopy> = {
       },
       pricesTitle: "What it costs",
       coachingBefore: "Want to build it yourself? One hour of",
-      coachingLink: "coaching costs €60",
+      coachingLink: "coaching costs €100",
     },
     contact: {
       title: "Show me what eats your time every day",

@@ -5,7 +5,7 @@ export const aiLanding: Record<Locale, LandingCopy> = {
   de: {
     metaTitle: "KI-Integration und Automatisierung für deine Software",
     metaDescription:
-      "KI-Integration und Automatisierung vom Freelancer: KI-Agenten und Abläufe in deiner Software, mit Freigabe vor jedem Versand. Prototyp ab 1.200 €.",
+      "KI-Integration und Automatisierung vom Freelancer: KI-Agenten und Abläufe in deiner Software, mit Freigabe vor jedem Versand. Prototyp ab 1.500 €.",
     h1: "KI-Integration und Automatisierung",
     lead: "Ich baue KI dort ein, wo deine Daten schon liegen, und automatisiere, was jeden Tag anfällt. Was sie allein darf, legen wir zusammen fest.",
     sections: [
@@ -122,7 +122,7 @@ export const aiLanding: Record<Locale, LandingCopy> = {
   en: {
     metaTitle: "AI integration and automation for your software",
     metaDescription:
-      "AI integration and automation by a freelance AI engineer: agents and workflows in your software, with approval before anything is sent. From €1,200.",
+      "AI integration and automation by a freelance AI engineer: agents and workflows in your software, with approval before anything is sent. From €1,500.",
     h1: "AI integration and automation",
     lead: "I build AI in where your data already lives and automate what comes up every day. Together we decide what it may do on its own.",
     sections: [
