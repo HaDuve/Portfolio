@@ -16,67 +16,67 @@ export type OfferingLadder = {
   tiers: OfferingTier[];
 };
 
-/** Numeric EUR baselines for JSON-LD and tests. Keep in sync with the copy below. */
+/** Numeric EUR baselines for JSON-LD and tests. Tiers are hours × hourly rate: 15, 60 and 15 per month. Keep in sync with the copy below. */
 export const offeringBaselineEur = {
-  hourly: 60,
-  coachingSession: 60,
+  hourly: 100,
+  coachingSession: 100,
   tiers: {
-    "micro-mvp": 1200,
-    mvp: 4800,
-    ongoing: 1200,
+    "micro-mvp": 1500,
+    mvp: 6000,
+    ongoing: 1500,
   } satisfies Record<OfferingTierId, number>,
 } as const;
 
 const ladder: Record<Locale, OfferingLadder> = {
   de: {
-    hourlyRate: "60 €/h",
+    hourlyRate: "100 €/h",
     tiers: [
       {
         id: "micro-mvp",
         label: "Prototyp",
         result: "Das Wichtigste läuft, zum Ausprobieren.",
-        price: "ab 1.200 €",
-        timeframe: "1 bis 2 Wochen",
+        price: "ab 1.500 €",
+        timeframe: "4 bis 8 Arbeitstage",
       },
       {
         id: "mvp",
         label: "Fertige Version",
         result: "Getestet, ausgeliefert, an dein Team übergeben.",
-        price: "ab 4.800 €",
-        timeframe: "4 bis 8 Wochen",
+        price: "ab 6.000 €",
+        timeframe: "3 bis 6 Wochen",
       },
       {
         id: "ongoing",
         label: "Weiterentwicklung",
         result: "Neue Funktionen, neue Modelle, laufende Pflege.",
-        price: "ab 1.200 €/Monat",
-        timeframe: "nach Stunden, 60 €/h",
+        price: "ab 1.500 €/Monat",
+        timeframe: "nach Stunden, 100 €/h",
       },
     ],
   },
   en: {
-    hourlyRate: "60 €/h",
+    hourlyRate: "100 €/h",
     tiers: [
       {
         id: "micro-mvp",
         label: "Prototype",
         result: "The main thing works, ready to try out.",
-        price: "from €1,200",
-        timeframe: "1 to 2 weeks",
+        price: "from €1,500",
+        timeframe: "4 to 8 working days",
       },
       {
         id: "mvp",
         label: "Finished version",
         result: "Tested, shipped, handed over to your team.",
-        price: "from €4,800",
-        timeframe: "4 to 8 weeks",
+        price: "from €6,000",
+        timeframe: "3 to 6 weeks",
       },
       {
         id: "ongoing",
         label: "Ongoing work",
         result: "New features, new models, steady upkeep.",
-        price: "from €1,200/month",
-        timeframe: "by the hour, €60/h",
+        price: "from €1,500/month",
+        timeframe: "by the hour, €100/h",
       },
     ],
   },

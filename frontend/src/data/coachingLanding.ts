@@ -5,7 +5,7 @@ export const coachingLanding: Record<Locale, LandingCopy> = {
   de: {
     metaTitle: "Programmieren lernen mit KI, Vibe Coding Coach",
     metaDescription:
-      "Vibe Coden mit Cursor oder Claude lernen: Programmieren mit KI, eigene App erstellen. 1:1 Coaching, 60 € für 60 Minuten, Erstgespräch kostenlos.",
+      "Vibe Coden mit Cursor oder Claude lernen: Programmieren mit KI, eigene App erstellen. 1:1 Coaching, 100 € für 60 Minuten, Erstgespräch kostenlos.",
     h1: "Programmieren lernen mit KI",
     lead: "Vibe Coding heißt: Du beschreibst, was du willst, und Cursor oder Claude schreibt den Code. Ich zeige dir an deinem eigenen Projekt, wie du dabei die Kontrolle behältst.",
     sections: [
@@ -85,7 +85,7 @@ export const coachingLanding: Record<Locale, LandingCopy> = {
   en: {
     metaTitle: "Vibe coding coach, learn to code with AI",
     metaDescription:
-      "Vibe coding coach: learn how to vibe code with Cursor or Claude and build your own app. 1:1 coaching on your project, €60 for 60 minutes, free intro call.",
+      "Vibe coding coach: learn how to vibe code with Cursor or Claude and build your own app. 1:1 coaching on your project, €100 for 60 minutes, free intro call.",
     h1: "Your vibe coding coach",
     lead: "Vibe coding means you describe what you want and Cursor or Claude writes the code. I show you on your own project how to stay in control while it does.",
     sections: [

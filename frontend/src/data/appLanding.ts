@@ -5,7 +5,7 @@ export const appLanding: Record<Locale, LandingCopy> = {
   de: {
     metaTitle: "App entwickeln lassen vom Freelancer, iOS, Android, Web",
     metaDescription:
-      "App entwickeln lassen vom Freelancer: iOS, Android, Web-Apps und Server aus einer Hand, mit oder ohne KI. Kosten offen genannt, Prototyp ab 1.200 €.",
+      "App entwickeln lassen vom Freelancer: iOS, Android, Web-Apps und Server aus einer Hand, mit oder ohne KI. Kosten offen genannt, Prototyp ab 1.500 €.",
     h1: "App entwickeln lassen",
     lead: "Nicht jede App braucht einen KI-Agenten. Ich baue auch ganz normale: für iPhone und Android, als Web-App, mit Server und Datenbank dahinter.",
     sections: [
@@ -46,7 +46,7 @@ export const appLanding: Record<Locale, LandingCopy> = {
       {
         question: "Was kostet es, eine App entwickeln zu lassen?",
         answer:
-          "Ein Prototyp beginnt bei 1.200 €, eine fertige erste Version bei 4.800 €. Wie weit es darüber geht, hängt am Umfang: eine Plattform oder zwei, eigener Server, Anbindungen. Nach dem Erstgespräch bekommst du eine Zahl für dein Projekt.",
+          "Ein Prototyp beginnt bei 1.500 €, eine fertige erste Version bei 6.000 €. Wie weit es darüber geht, hängt am Umfang: eine Plattform oder zwei, eigener Server, Anbindungen. Nach dem Erstgespräch bekommst du eine Zahl für dein Projekt.",
       },
       {
         question: "Brauche ich zuerst eine Website?",
@@ -81,7 +81,7 @@ export const appLanding: Record<Locale, LandingCopy> = {
   en: {
     metaTitle: "Freelance app development for iOS, Android and web",
     metaDescription:
-      "Freelance app development: iOS, Android, web apps and servers from one person, with or without AI. Prices in the open, prototypes from €1,200.",
+      "Freelance app development: iOS, Android, web apps and servers from one person, with or without AI. Prices in the open, prototypes from €1,500.",
     h1: "Freelance app development",
     lead: "Not every app needs an AI agent. I build ordinary ones too: for iPhone and Android, on the web, with the server and database behind them.",
     sections: [
@@ -122,7 +122,7 @@ export const appLanding: Record<Locale, LandingCopy> = {
       {
         question: "What does it cost to have an app built?",
         answer:
-          "A prototype starts at €1,200, a finished first version at €4,800. How far it goes beyond that depends on the scope: one platform or two, your own server, integrations. After the intro call you get a figure for your project.",
+          "A prototype starts at €1,500, a finished first version at €6,000. How far it goes beyond that depends on the scope: one platform or two, your own server, integrations. After the intro call you get a figure for your project.",
       },
       {
         question: "Do I need a website first?",

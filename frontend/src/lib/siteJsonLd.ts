@@ -114,7 +114,7 @@ function tierOffer(
 function coachingSessionOffer(locale: Locale, serviceId: string): JsonLdGraphNode {
   const isEn = locale === "en";
   const price = offeringBaselineEur.coachingSession;
-  const priceLabel = isEn ? "60 € / 60 min" : "60 € / 60 Min.";
+  const priceLabel = isEn ? "100 € / 60 min" : "100 € / 60 Min.";
   return {
     "@type": "Offer",
     "@id": `${SITE_JSON_LD_BASE}/#offer-coaching-session`,

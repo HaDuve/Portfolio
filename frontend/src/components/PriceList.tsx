@@ -32,7 +32,7 @@ export function coachingPriceRows(locale: Locale): readonly PriceRow[] {
         {
           label: "Eine Stunde zu zweit",
           result: "An deinem Projekt, mit Cursor oder Claude.",
-          price: "60 €",
+          price: "100 €",
           timeframe: "60 Minuten",
         },
       ]
@@ -40,7 +40,7 @@ export function coachingPriceRows(locale: Locale): readonly PriceRow[] {
         {
           label: "One hour, one to one",
           result: "On your project, with Cursor or Claude.",
-          price: "€60",
+          price: "€100",
           timeframe: "60 minutes",
         },
       ];
