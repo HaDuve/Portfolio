@@ -7,6 +7,7 @@ import { GoogleAdsTag } from "@/components/GoogleAdsTag";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/app/json-ld";
 import profile from "@/data/profile.json";
+import { ACTIVE_MOTION_CUTS } from "@/lib/motionBudget";
 import { isLocale, siteCopy, type Locale } from "@/lib/i18n";
 import { localeOgImages } from "@/lib/ogMeta";
 
@@ -126,7 +127,9 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <head>
         <GoogleAdsTag />
-        <link rel="preload" href="/fan-object.png" as="image" type="image/png" />
+        {ACTIVE_MOTION_CUTS.introSequence ? null : (
+          <link rel="preload" href="/fan-object.png" as="image" type="image/png" />
+        )}
         <AhrefsAnalytics />
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">

@@ -1,0 +1,562 @@
+/*
+ * The hero's project stage: a deck of app-store-style posters.
+ * Still: headline on top, phone cropped by the poster's edge.
+ * Film:  the phone rises until it is fully visible, the headline makes room
+ *        for one line of caption, the rest of the deck steps back.
+ */
+.stage {
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.052, 1.063 24%, 1.057 26%, 1.014 33.3%, 0.997 40%, 0.996 50%, 1);
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --poster-h: clamp(27rem, calc(100svh - 18.5rem), 37rem);
+  --poster-w: calc(var(--poster-h) * 0.64);
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.deck {
+  --drag: 0px;
+  --tilt-x: 0;
+  --tilt-y: 0;
+  position: relative;
+  height: var(--poster-h);
+  perspective: 1600px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- deck positions ---------- */
+
+.poster {
+  --x: 0%;
+  --z: 0px;
+  --turn: 0deg;
+  --dim: 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--poster-w);
+  height: 100%;
+  margin-left: calc(var(--poster-w) / -2);
+  transform: translate3d(calc(var(--x) + var(--drag)), 0, var(--z)) rotateY(var(--turn));
+  transition:
+    transform 900ms var(--spring),
+    opacity 380ms var(--glide),
+    visibility 0s;
+}
+
+.deck[data-dragging] .poster {
+  transition-duration: 0ms, 380ms, 0s;
+  cursor: grabbing;
+}
+
+.poster[data-offset="0"] {
+  z-index: 5;
+}
+
+.poster[data-offset="1"] {
+  --x: 93%;
+  --z: -140px;
+  --turn: -16deg;
+  --dim: 0.22;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.poster[data-offset="2"] {
+  --x: 178%;
+  --z: -300px;
+  --turn: -22deg;
+  --dim: 0.4;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.poster[data-offset="3"] {
+  --x: 230%;
+  --z: -420px;
+  --turn: -26deg;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 2;
+  transition-delay: 0ms, 0ms, 400ms;
+}
+
+.poster[data-offset="-1"] {
+  --x: -93%;
+  --z: -140px;
+  --turn: 16deg;
+  --dim: 0.22;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.deck[data-filming] .poster[data-offset="1"] {
+  --x: 104%;
+  --z: -260px;
+  --dim: 0.55;
+}
+
+.deck[data-filming] .poster[data-offset="2"] {
+  --x: 196%;
+  --dim: 0.7;
+}
+
+.deck[data-filming] .poster[data-offset="-1"] {
+  --x: -104%;
+  --z: -260px;
+  --dim: 0.55;
+}
+
+/* ---------- one poster ---------- */
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: #14120f;
+  color: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 28px 60px -22px rgb(0 0 0 / 0.45);
+  transition: transform 500ms var(--glide);
+}
+
+.poster[data-offset="0"] .sheet {
+  transform: rotateX(calc(var(--tilt-y) * -5deg)) rotateY(calc(var(--tilt-x) * 7deg));
+}
+
+/* Hairline that keeps dark posters readable on the dark theme; also the dimmer. */
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: inherit;
+  background: rgb(10 9 8 / var(--dim));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13);
+  pointer-events: none;
+  transition: background-color 500ms var(--glide);
+}
+
+.front {
+  position: absolute;
+  inset: 0;
+}
+
+.head {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  padding: 1.5rem 1.6rem 0;
+}
+
+.kind {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.kindWhere {
+  opacity: 0.78;
+}
+
+.headline {
+  margin-top: 0.7rem;
+  max-width: 12.5em;
+  font-family: var(--font-display-serif), serif;
+  font-size: calc(var(--poster-h) * 0.058);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  transition:
+    opacity 320ms var(--glide),
+    transform 620ms var(--glide);
+}
+
+.chapter {
+  position: absolute;
+  inset: 2.95rem 1.6rem auto;
+  font-family: var(--font-display-serif), serif;
+  font-size: calc(var(--poster-h) * 0.038);
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity 320ms var(--glide);
+}
+
+.chapter span {
+  display: block;
+  animation: chapter-in 520ms var(--glide);
+}
+
+@keyframes chapter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* ---------- phone ---------- */
+
+.device {
+  --phone-w: calc(var(--poster-w) * 0.7);
+  position: absolute;
+  top: calc(var(--poster-h) * 0.29);
+  left: 50%;
+  z-index: 3;
+  width: var(--phone-w);
+  margin-left: calc(var(--phone-w) / -2);
+  padding: calc(var(--phone-w) * 0.026);
+  border-radius: calc(var(--phone-w) * 0.165);
+  background: linear-gradient(135deg, #45413c, #1c1a18 28%, #0c0b0a 72%, #3a3632);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    inset 0 0 3px 2px rgb(0 0 0 / 0.8),
+    0 34px 60px -18px rgb(0 0 0 / 0.6),
+    0 8px 18px -8px rgb(0 0 0 / 0.45);
+  transform-origin: 50% 0;
+  transform: translate(calc(var(--tilt-x) * -10px), calc(var(--tilt-y) * -8px));
+  transition: transform 900ms var(--spring);
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 590 / 1280;
+  border-radius: calc(var(--phone-w) * 0.14);
+  background: #000;
+}
+
+.still,
+.film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film {
+  opacity: 0;
+}
+
+.island {
+  position: absolute;
+  top: 1.45%;
+  left: 50%;
+  width: 31%;
+  height: 4.2%;
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+/* ---------- play button ---------- */
+
+.play {
+  --progress: 0;
+  position: absolute;
+  bottom: 1.35rem;
+  left: 50%;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  height: 4rem;
+  padding: 0.3rem 1.35rem 0.3rem 0.3rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  color: #16130f;
+  box-shadow:
+    0 1px 1px rgb(255 255 255 / 0.8) inset,
+    0 18px 34px -10px rgb(0 0 0 / 0.55),
+    0 3px 8px rgb(0 0 0 / 0.22);
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition:
+    transform 700ms var(--spring),
+    background-color 300ms var(--glide),
+    box-shadow 300ms var(--glide);
+}
+
+.playDisc {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: var(--play, #16130f);
+  color: #fff;
+  transition: transform 500ms var(--spring);
+}
+
+.play:hover .playDisc {
+  transform: scale(1.07);
+}
+
+.play:active .playDisc {
+  transform: scale(0.94);
+}
+
+.play:focus-visible,
+.tab:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.glyph {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: currentColor;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--progress));
+}
+
+.playLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: 0.8rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.playTime {
+  margin-top: 0.1rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.66;
+}
+
+/* ---------- film running ---------- */
+
+.front:is([data-state="running"], [data-state="paused"]) .headline {
+  opacity: 0;
+  transform: translateY(-1.25rem);
+}
+
+.front:is([data-state="running"], [data-state="paused"]) .chapter {
+  opacity: 1;
+}
+
+.front:is([data-state="running"], [data-state="paused"]) .device {
+  transform: translateY(calc(var(--poster-h) * -0.147)) scale(0.855);
+}
+
+.front:is([data-state="running"], [data-state="paused"]) .film {
+  opacity: 1;
+}
+
+.front:is([data-state="running"], [data-state="paused"]) .play {
+  background: transparent;
+  box-shadow: none;
+  transform: translateX(calc(var(--poster-w) / 2 - 100% + 5.6rem));
+}
+
+.front:is([data-state="running"], [data-state="paused"]) .playLabel {
+  visibility: hidden;
+}
+
+.front:is([data-state="running"], [data-state="paused"]) .playDisc {
+  background: rgb(12 11 10 / 0.62);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.front:is([data-state="running"], [data-state="paused"]) .ring {
+  opacity: 1;
+}
+
+.front[data-state="cued"] .playDisc {
+  animation: cue 900ms ease-in-out infinite alternate;
+}
+
+@keyframes cue {
+  to {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- icons under the deck ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: fit-content;
+  min-width: min(100%, var(--poster-w));
+  margin: 1.35rem auto 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.tab {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.7rem;
+  opacity: 0.55;
+  transform: scale(0.82);
+  transition:
+    transform 600ms var(--spring),
+    opacity 300ms var(--glide);
+}
+
+.tab:hover .icon {
+  opacity: 0.9;
+}
+
+.tab[aria-selected="true"] .icon {
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 6px 14px -5px rgb(0 0 0 / 0.45);
+}
+
+.tab::after {
+  content: "";
+  position: absolute;
+  bottom: -0.55rem;
+  left: 50%;
+  width: 1.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 500ms var(--spring);
+}
+
+.tab[aria-selected="true"]::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.link {
+  flex: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.3em;
+}
+
+.link:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* ---------- desktop: the deck fans out to the right, away from the copy ---------- */
+
+@media (min-width: 1024px) {
+  .poster {
+    left: 0;
+    margin-left: 0;
+  }
+
+  .poster[data-offset="1"] {
+    --x: 62%;
+    --z: -170px;
+  }
+
+  .poster[data-offset="2"] {
+    --x: 118%;
+    --z: -340px;
+  }
+
+  .poster[data-offset="3"] {
+    --x: 160%;
+  }
+
+  .poster[data-offset="-1"] {
+    /* Leaves almost on the spot, so it never crosses the copy on the left. */
+    --x: -9%;
+    --z: -60px;
+    --turn: 10deg;
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0ms, 0ms, 400ms;
+  }
+
+  .deck[data-filming] .poster[data-offset="1"] {
+    --x: 72%;
+    --z: -300px;
+  }
+
+  .deck[data-filming] .poster[data-offset="2"] {
+    --x: 128%;
+  }
+
+  .deck[data-filming] .poster[data-offset="-1"] {
+    --x: -9%;
+    --z: -60px;
+  }
+
+  .bar {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .stage {
+    --poster-w: min(76vw, 21rem);
+    --poster-h: calc(var(--poster-w) / 0.64);
+  }
+
+  .bar {
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * {
+    animation: none !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .poster[data-offset="0"] .sheet,
+  .device {
+    transform: none;
+  }
+}

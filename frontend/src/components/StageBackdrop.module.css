@@ -1,0 +1,191 @@
+/* One world per project, drawn from the product itself. `:has()` ties it to the film. */
+.backdrop {
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Budget for Nomads: the icon's colours, two currencies as big type */
+.backdrop[data-world="budget"] {
+  background: linear-gradient(178deg, #0d5a58 0%, #1c7f7a 34%, #45b5a0 66%, #b9cf6a 100%);
+}
+
+.glyphBack,
+.glyphFront {
+  position: absolute;
+  font-family: var(--font-display-serif), serif;
+  line-height: 0.7;
+  transition: transform 1600ms var(--glide);
+}
+
+.glyphFront {
+  right: -3.2rem;
+  bottom: 9%;
+  font-size: 25rem;
+  color: rgb(255 255 255 / 0.17);
+}
+
+.glyphBack {
+  left: -4rem;
+  top: 25%;
+  font-size: 19rem;
+  color: rgb(4 48 46 / 0.24);
+}
+
+.backdrop[data-world="budget"]:has(+ [data-state="running"]) .glyphFront {
+  transform: translate(-1.5rem, -3rem) rotate(-7deg);
+}
+
+.backdrop[data-world="budget"]:has(+ [data-state="running"]) .glyphBack {
+  transform: translate(1.25rem, 3rem) rotate(6deg);
+}
+
+/* Manhunt: the game's own city, the camera closes in */
+.backdrop[data-world="manhunt"] {
+  background: #15101f;
+}
+
+.backdrop[data-world="manhunt"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(19 12 32 / 0.94) 0%, rgb(19 12 32 / 0.62) 26%, rgb(19 12 32 / 0.05) 52%, rgb(19 12 32 / 0.5) 100%);
+}
+
+.backdrop[data-world="manhunt"] .art {
+  transition: transform 6s var(--glide);
+}
+
+.backdrop[data-world="manhunt"]:has(+ [data-state="running"]) .art {
+  transform: scale(1.18);
+}
+
+/* TrinkH2O: water that rises while the film runs */
+.backdrop[data-world="trinkh2o"] {
+  background: linear-gradient(180deg, #0b3f86 0%, #1766c4 46%, #2f8be8 100%);
+}
+
+.waveBack,
+.waveFront {
+  position: absolute;
+  left: 0;
+  top: 52%;
+  width: 200%;
+  height: 120%;
+  transition: translate 2600ms var(--glide);
+  animation: drift 13s linear infinite;
+}
+
+.waveBack::before,
+.waveFront::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C60 4 120 4 200 20S340 36 400 20V40H0Z'/%3E%3C/svg%3E") 0 0 / 50% 2.75rem repeat-x, linear-gradient(#000 0 0) 0 2.7rem / 100% 100% no-repeat;
+}
+
+.waveBack {
+  color: rgb(122 190 255 / 0.42);
+  animation-duration: 19s;
+  animation-direction: reverse;
+}
+
+.waveFront {
+  top: 57%;
+  color: rgb(168 216 255 / 0.5);
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.backdrop[data-world="trinkh2o"]:has(+ [data-state="running"]) :is(.waveBack, .waveFront) {
+  translate: 0 -11rem;
+}
+
+.backdrop:not(:has(+ [data-state="running"])) :is(.waveBack, .waveFront) {
+  animation-play-state: paused;
+}
+
+/* HourDen: a week of working days in the app's project colours */
+.backdrop[data-world="hourden"] {
+  background: radial-gradient(120% 60% at 80% 100%, #3a2508 0%, #1a130b 48%, #0e0c0a 100%);
+}
+
+.days {
+  position: absolute;
+  inset: 33% -16% -4%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotate(-9deg);
+}
+
+.day {
+  position: relative;
+  height: 2.6rem;
+}
+
+.day i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 0.5rem;
+  opacity: 0.88;
+  transition: transform 2400ms var(--glide);
+}
+
+.day i[data-tone="a"] {
+  background: #34d399;
+}
+
+.day i[data-tone="b"] {
+  background: #a78bfa;
+}
+
+.day i[data-tone="c"] {
+  background: #3b82f6;
+}
+
+.day i[data-tone="d"] {
+  background: #f59e0b;
+}
+
+.backdrop[data-world="hourden"]:has(+ [data-state="running"]) .day:nth-child(odd) i {
+  transform: translateX(2.75rem);
+}
+
+.backdrop[data-world="hourden"]:has(+ [data-state="running"]) .day:nth-child(even) i {
+  transform: translateX(-2.75rem);
+}
+
+/* wikifolio: the campaign picture is the poster */
+.backdrop[data-world="wikifolio"] {
+  background: #7ba219;
+}
+
+.backdrop[data-world="wikifolio"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(40 58 4 / 0.86) 0%, rgb(40 58 4 / 0.62) 22%, transparent 48%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop * {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}
