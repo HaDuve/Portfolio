@@ -16,12 +16,12 @@ const homeSeoCopy: Record<Locale, HomeSeoCopy> = {
   de: {
     title: `${homePrimaryKeyword.de} für KI-Integration und Apps | Hannes Duve`,
     description:
-      "AI Engineer aus Bremen: Ich baue KI in deine Software ein, automatisiere Abläufe und entwickle Apps. Prototyp ab 1.200 €, Erstgespräch kostenlos.",
+      "AI Engineer aus Bremen: Ich baue KI in deine Software ein, automatisiere Abläufe und entwickle Apps. Prototyp ab 1.500 €, Erstgespräch kostenlos.",
   },
   en: {
     title: `${homePrimaryKeyword.en} for integration, automation and apps | Hannes Duve`,
     description:
-      "Freelance AI engineer in Bremen: I integrate AI into your software, automate workflows and build apps. Prototypes from €1,200, the intro call is free.",
+      "Freelance AI engineer in Bremen: I integrate AI into your software, automate workflows and build apps. Prototypes from €1,500, the intro call is free.",
   },
 };
 
