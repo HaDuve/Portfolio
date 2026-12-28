@@ -102,4 +102,21 @@ describe("createSchedulingClickSender", () => {
       }),
     );
   });
+
+  it("calls fetch the way a browser accepts it", () => {
+    // Browsers refuse a fetch that is called as a method of another object ("Illegal invocation").
+    const calledOn: unknown[] = [];
+    const send = createSchedulingClickSender({
+      fetch: function (this: unknown) {
+        calledOn.push(this);
+        return Promise.resolve(new Response(null, { status: 204 }));
+      },
+      ingestKey: "site-key",
+      endpoint: "/api/events",
+    });
+
+    send(buildSchedulingClickPayload("/de/", "hero-freelance", "de"));
+
+    expect(calledOn).toEqual([undefined]);
+  });
 });

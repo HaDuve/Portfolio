@@ -51,20 +51,19 @@ type SenderDeps = {
 };
 
 /** Sends click telemetry with keepalive fetch (credential in header, not access logs). */
-export function createSchedulingClickSender(deps: SenderDeps) {
+export function createSchedulingClickSender({ fetch, ingestKey, endpoint }: SenderDeps) {
   return (payload: SchedulingClickPayload): boolean => {
     const body = JSON.stringify(payload);
-    void deps
-      .fetch(deps.endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          [ANALYTICS_INGEST_HEADER]: deps.ingestKey,
-        },
-        body,
-        keepalive: true,
-      })
-      .catch(() => {});
+    // Called on its own: browsers refuse fetch as a method of another object.
+    void fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        [ANALYTICS_INGEST_HEADER]: ingestKey,
+      },
+      body,
+      keepalive: true,
+    }).catch(() => {});
     return true;
   };
 }
