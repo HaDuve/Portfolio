@@ -70,7 +70,9 @@ describe("buildSchedulingClickPayload", () => {
 
 describe("createSchedulingClickSender", () => {
   it("keepalive fetch posts JSON with ingest key in header (not query)", async () => {
-    const fetch = vi.fn(() => Promise.resolve(new Response(null, { status: 204 })));
+    const fetch = vi.fn<typeof globalThis.fetch>(() =>
+      Promise.resolve(new Response(null, { status: 204 })),
+    );
     const send = createSchedulingClickSender({
       fetch,
       ingestKey: "site-key",
