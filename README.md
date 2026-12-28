@@ -33,7 +33,7 @@ On Apple Silicon, `next build` without `--webpack` may fail (Turbopack native bi
 
 **Policy:** deploy only code that is **merged to `main` on GitHub** (after PR review). The deploy script pulls `origin/main` on the server; it does not rsync your laptop or deploy feature branches.
 
-**Assumptions:** Ubuntu 22.04, Docker Engine + Compose v2, ports 80/443 open, DNS A records for `nahtlos.ai` and `www.nahtlos.ai` → server IP. `hannesduve.com` keeps its A record: Caddy redirects it page by page (ADR-0007), and `hourden.hannesduve.com` still serves HourDen.
+**Assumptions:** Ubuntu 22.04, Docker Engine + Compose v2, ports 80/443 open, DNS A records for `nahtlos.ai`, `www.nahtlos.ai`, `hourden.app` and `www.hourden.app` → server IP. `hannesduve.com` and `hourden.hannesduve.com` keep their A records: Caddy redirects them page by page to `nahtlos.ai` (ADR-0007) and `hourden.app`.
 
 ### One-command deploy (from your laptop)
 

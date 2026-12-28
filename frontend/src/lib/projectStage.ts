@@ -154,11 +154,8 @@ const entries: Entry[] = [
         ],
       },
     },
-    href: {
-      de: "https://hourden.hannesduve.com",
-      en: "https://hourden.hannesduve.com",
-    },
-    linkLabel: { de: "hourden.hannesduve.com", en: "hourden.hannesduve.com" },
+    href: { de: "https://hourden.app", en: "https://hourden.app" },
+    linkLabel: { de: "hourden.app", en: "hourden.app" },
   },
   {
     id: "trinkh2o",

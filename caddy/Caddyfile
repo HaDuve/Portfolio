@@ -55,15 +55,22 @@ nahtlos.ai {
 	}
 }
 
-# HourDen invoices (static export + host API on :3001)
-hourden.hannesduve.com {
-	encode gzip zstd
+# HourDen (static export + host API on :3001). Same blocks as .caddy-snippet.txt in HaDuve/HourDen.
+hourden.app {
+	# Live updates (SSE) must not be compressed or buffered.
+	handle /api/events* {
+		reverse_proxy host.docker.internal:3001 {
+			flush_interval -1
+		}
+	}
 
 	handle /api/* {
+		encode gzip zstd
 		reverse_proxy host.docker.internal:3001
 	}
 
 	handle {
+		encode gzip zstd
 		root * /var/www/hourden
 		try_files {path} /index.html
 		file_server
@@ -77,4 +84,9 @@ hourden.hannesduve.com {
 		}
 		format json
 	}
+}
+
+# www, and the address until the move to hourden.app. Same path on the new one.
+www.hourden.app, hourden.hannesduve.com {
+	redir https://hourden.app{uri} permanent
 }
