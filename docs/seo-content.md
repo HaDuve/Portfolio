@@ -4,11 +4,13 @@ Content/keyword strategy. Plumbing (locale routing, slugs, sitemap, hreflang, OG
 
 ## Intent map (one primary head term per page)
 
-> Home primary keyword locked 2026-05-31 (owner validation via Google Keyword Planner). Landing supporting terms documented in intent map.
+> Home term changed to **AI Engineer** on 2026-12-28 with the repositioning (ADR-0006). **Not yet checked in Google Keyword Planner**, and neither is the AI landing page. The app and coaching terms keep the owner validation from 2026-05-31.
 
 | Page | Audience | Primary target |
 |---|---|---|
-| Home `/de`, `/en` | brand + both | **App Entwickler** (DE, GKP) · **App Developer** (EN, paired) |
+| Home `/de`, `/en` | brand + all | **AI Engineer** (DE and EN) |
+| `/de/ki-integration-automatisierung` | SME Client | "KI-Integration" · supporting: **KI-Automatisierung**, **KI-Agenten** |
+| `/en/ai-integration-automation` | intl SME | "AI integration" · supporting: **AI automation**, **AI agents** |
 | `/de/app-entwickeln-freelancer` | SME Client | "App entwickeln lassen" · supporting: **app entwickeln kosten** |
 | `/en/freelance-app-development` | intl SME | "freelance app development" |
 | `/de/programmieren-lernen-mit-ki` | beginner / engineer | "programmieren lernen mit KI" · supporting: **eigene app erstellen**, **vibe coden**, **claude lernen**, **claude coaching** |
@@ -18,7 +20,7 @@ Content/keyword strategy. Plumbing (locale routing, slugs, sitemap, hreflang, OG
 
 Existing: `json-ld.tsx`, `FaqJsonLd`. Add:
 - **Person** — Hannes Duve (jobTitle per locale).
-- **Service** — one per offering (Freelance Development, Coaching).
+- **Service** — one per offering (AI Integration & Automation, Freelance Development, Coaching).
 - **Offer / priceSpecification** — from the **Offering Ladder** (Micro-MVP, MVP, Laufende Entwicklung) once numbers land; hourly rate + coaching 60 €/60 min. Eligible for rich results.
 - **FAQPage** — from expanded landing-page FAQs.
 
@@ -27,7 +29,7 @@ Existing: `json-ld.tsx`, `FaqJsonLd`. Add:
 - Landing pages carry real long-form: process, FAQ, scope examples. Current exported landing files are thin; expand with genuine copy (no filler — see `voice.md`).
 - Home stays scannable (dual-lane); depth lives on landing pages.
 
-## Home keyword research (2026-05-31)
+## Home keyword research (2026-05-31, before the repositioning)
 
 Agent shortlist below; **owner validated DE head term in Google Keyword Planner** (issue #35). Locked in `frontend/src/lib/homeSeoMeta.ts`.
 

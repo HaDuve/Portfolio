@@ -11,69 +11,48 @@ export function isLocale(value: string): value is Locale {
 
 const BASE = "https://hannesduve.com";
 
-/** Alternate URL for hreflang / locale switcher (handles datenschutz ↔ privacy). */
-export function getAlternateLocalePath(pathname: string, target: Locale): string {
-  const parts = pathname.replace(/\/$/, "").split("/").filter(Boolean);
-  const first = parts[0];
-  if (!isLocale(first)) {
-    return `/${target}/`;
-  }
-  const sub = parts.slice(1);
-  // Coaching slug mapping: DE uses `/programmieren-lernen-mit-ki/`, EN uses `/vibe-coding-coach/`.
-  if (sub[0] === "programmieren-lernen-mit-ki" && target === "en") {
-    return "/en/vibe-coding-coach/";
-  }
-  if (sub[0] === "vibe-coding-coach" && target === "de") {
-    return "/de/programmieren-lernen-mit-ki/";
-  }
-  // Landing slug mapping: DE uses `/app-entwickeln-freelancer/`, EN uses `/freelance-app-development/`.
-  if (sub[0] === "app-entwickeln-freelancer" && target === "en") {
-    return "/en/freelance-app-development/";
-  }
-  if (sub[0] === "freelance-app-development" && target === "de") {
-    return "/de/app-entwickeln-freelancer/";
-  }
-  if (sub[0] === "datenschutz" && target === "en") {
-    return "/en/privacy/";
-  }
-  if (sub[0] === "privacy" && target === "de") {
-    return "/de/datenschutz/";
-  }
-  if (sub.length === 0) {
-    return `/${target}/`;
-  }
-  return `/${target}/${sub.join("/")}/`;
-}
-
-/** Locale-aware path to the app-dev landing page. */
-export function devLandingPath(locale: Locale): string {
-  return locale === "en"
-    ? "/en/freelance-app-development/"
-    : "/de/app-entwickeln-freelancer/";
-}
-
-/** Locale-aware path to the AI coaching landing page. */
-export function coachingLandingPath(locale: Locale): string {
-  return locale === "en"
-    ? "/en/vibe-coding-coach/"
-    : "/de/programmieren-lernen-mit-ki/";
-}
+/** Pages whose slug differs per language. Slugs are chosen per market, see ADR-0001 and ADR-0006. */
+export const LOCALIZED_SLUGS = {
+  ai: { de: "ki-integration-automatisierung", en: "ai-integration-automation" },
+  apps: { de: "app-entwickeln-freelancer", en: "freelance-app-development" },
+  coaching: { de: "programmieren-lernen-mit-ki", en: "vibe-coding-coach" },
+  privacy: { de: "datenschutz", en: "privacy" },
+} as const satisfies Record<string, Record<Locale, string>>;
 
 export function localePath(locale: Locale, subPath = ""): string {
   const p = subPath.replace(/^\//, "").replace(/\/$/, "");
-  if (!p) {
-    return `/${locale}/`;
-  }
-  return `/${locale}/${p}/`;
+  return p ? `/${locale}/${p}/` : `/${locale}/`;
+}
+
+/** The same page in the other language, for hreflang and the language link. */
+export function getAlternateLocalePath(pathname: string, target: Locale): string {
+  const [first, ...sub] = pathname.split("/").filter(Boolean);
+  if (!first || !isLocale(first)) return localePath(target);
+  const pair = Object.values(LOCALIZED_SLUGS).find((slugs) => slugs[first] === sub[0]);
+  return localePath(target, pair ? pair[target] : sub.join("/"));
+}
+
+/** Landing page for AI integration and automation. */
+export function aiLandingPath(locale: Locale): string {
+  return localePath(locale, LOCALIZED_SLUGS.ai[locale]);
+}
+
+/** Landing page for app development without AI. */
+export function appLandingPath(locale: Locale): string {
+  return localePath(locale, LOCALIZED_SLUGS.apps[locale]);
+}
+
+/** Landing page for coaching. */
+export function coachingLandingPath(locale: Locale): string {
+  return localePath(locale, LOCALIZED_SLUGS.coaching[locale]);
 }
 
 export function impressumPath(locale: Locale): string {
-  return `/${locale}/impressum/`;
+  return localePath(locale, "impressum");
 }
 
-/** DE: /de/datenschutz/ · EN: /en/privacy/ */
 export function datenschutzPath(locale: Locale): string {
-  return locale === "en" ? "/en/privacy/" : "/de/datenschutz/";
+  return localePath(locale, LOCALIZED_SLUGS.privacy[locale]);
 }
 
 export function absoluteUrl(path: string): string {
@@ -85,4 +64,3 @@ export const siteCopy = {
   de: homeSeoMeta("de"),
   en: homeSeoMeta("en"),
 } as const;
-

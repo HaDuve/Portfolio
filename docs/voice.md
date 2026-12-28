@@ -9,10 +9,12 @@ How the Site speaks. Pair with `CONTEXT.md` (what terms mean) and `docs/design-s
 
 ## Positioning axis
 
-One philosophy across both offerings: **durable, maintainable software you can rely on.**
+**AI engineer** first. One line across all offers: **the model proposes, a person decides.**
 
-- **Freelance Lane / landing:** German-engineering register — **hohe Qualität, stabil, verlässlich, wartbar**. Senior-level, production-grade. Do **not** frame as "anti–vibe coding"; do not disparage AI coding.
-- **Coaching Lane / landing:** **Vibe Coding** owned positively — build with AI *and* keep it maintainable. Same quality value, taught.
+- **AI integration and automation:** say what it does, what it may do alone and what it asks for. Name the limits, including when AI is not worth it.
+- **Apps:** app and server work, with AI or without. Never as the lesser choice.
+- **Coaching** (in the background, own page): **Vibe Coding** owned positively: build with AI and keep control.
+- Claims come with something to try, a measured figure or a date. No claim that a client product is live unless it is.
 
 ## Terminology
 
@@ -28,15 +30,15 @@ One philosophy across both offerings: **durable, maintainable software you can r
 ## Tone
 
 - Concrete, senior, calm. Show substance (real projects, rates, process) over adjectives.
-- Tight sentences. One idea per line in cards/strips.
+- Tight sentences. No dashes as punctuation, no "not X, but Y" slogans.
 
 ## Hero
 
-- **DE headline:** "Software, die hält, was sie verspricht." (quality + reliability; replaces the rejected "die tragen").
-- **DE subhead:** "Ich baue stabile Apps, Websites und Server für dein Unternehmen — oder zeige dir 1:1, wie du selbst mit Cursor und Claude baust. Hohe Qualität, direkt und persönlich."
-- Keep dual CTA: Projekt anfragen · Coaching buchen.
+- **DE:** "Ich baue KI-Agenten, die fragen, bevor es ernst wird."
+- **EN:** "I build AI agents that ask before it gets serious."
+- One button: Gespräch buchen / Book a call. The subhead names the three offers: AI integration, automation, apps.
 
 ## Plain German over jargon
 
 - Prefer plain German in customer-facing copy: **"Websites"** (not "Web"), **"Server"** (not "Backend"), where natural. Tech tags/stack lists may keep technical terms.
-- Differentiator phrasing: **"Hohe Qualität, direkt und persönlich"** rather than "Senior-Level / ohne Agentur-Overhead".
+- No tech stack in the footer or in headings. Name a tool only where it helps the reader decide.

@@ -1,53 +1,48 @@
-# Design System — hannesduve.com
+# Design System: hannesduve.com
 
-Web-design + interaction source of truth. Pair with `voice.md` (copy) and `CONTEXT.md` (terms). Tokens originate from the exported design (`assets/.../css/tokens.css`, `brand-spec.md`) and match the palette already shipped in `frontend/src/app/globals.css`.
+Web-design and interaction source of truth. Pair with `voice.md` (copy) and `CONTEXT.md` (terms). Tokens live in `frontend/src/app/globals.css`.
 
-## Tokens — OKLch (canonical)
+## Idea
 
-Adopt the OKLch token set; map into Tailwind v4 `@theme`. Same palette as today, OKLch-native (wider gamut, more precise).
+**The model proposes, a person decides.** The site works the way the agents do. The colours come from the author's legend in the Ondojo editor, where a colour in a document has a meaning.
 
-| Token | Light | Dark |
-|---|---|---|
-| `--bg` | `oklch(97.5% 0.003 85)` | `oklch(16% 0.012 50)` |
-| `--surface` | `oklch(99% 0.002 85)` | `oklch(20% 0.014 50)` |
-| `--fg` | `oklch(18% 0.012 50)` | `oklch(96% 0.004 85)` |
-| `--muted` | `oklch(46% 0.014 70)` | `oklch(66% 0.012 70)` |
-| `--border` | `oklch(88% 0.006 85)` | `oklch(28% 0.012 50)` |
-| `--accent` | `oklch(52% 0.20 275)` (indigo) | `oklch(72% 0.14 275)` |
+## Colour
 
-- **Single accent** (indigo) only: CTAs, eyebrows, hover/focus. No second brand color.
-- Radius: `0.875rem` / `1.125rem` (rounded-xl/2xl). Hairline `1px --border`.
-- Dark mode: class/`data-theme` based, with a toggle (already in app).
+| Token | Light | Dark | For |
+|---|---|---|---|
+| `--bg` | `oklch(100% 0 0)` | `oklch(20% 0.016 265)` | page |
+| `--surface` | `oklch(96.4% 0.004 255)` | `oklch(25.5% 0.018 265)` | the demo's ground, slides |
+| `--fg` | `oklch(21% 0.02 265)` | `oklch(95.5% 0.004 260)` | text and every action |
+| `--muted` | `oklch(45% 0.018 262)` | `oklch(74% 0.014 262)` | secondary text |
+| `--border` | `oklch(87% 0.008 260)` | `oklch(36% 0.018 263)` | lines |
+| `--mark` | `oklch(93.5% 0.176 104)` | `oklch(90% 0.165 104)` | **proposed** |
+| `--mark-ok` | `oklch(86.5% 0.15 153)` | `oklch(82% 0.145 153)` | **approved**, chosen |
+| `--mark-stop` | `oklch(81% 0.115 18)` | `oklch(76% 0.12 18)` | **stopped**, missed |
 
-## Typography
+- **Ink is for actions, markers are for states.** No marker colour on a button, no marker as decoration.
+- Text on a marker is always `--on-mark`. `themeContract.test.ts` checks every pair for 4.5:1.
+- The Project stage is the only place with other large colours: one world per project.
 
-- **Display:** Instrument Serif — load via **`next/font`** (NOT the export's render-blocking Google Fonts `@import`). Large serif headlines.
-- **Body:** system-ui stack. **Mono:** ui-monospace — used for uppercase, wide-tracked eyebrows.
-- Fluid type/spacing via `clamp()`; relaxed body line-height.
+## Type
 
-## Surfaces & layout
+Schibsted Grotesk for everything, through `next/font`. Its capital I has serifs, so "KI" and "AI" cannot be read as "Kl" and "Al". Headings 800, tight. No tabular figures: they pull "5.6" apart.
 
-- Max width ~`68rem`; consistent gutters. Cards: surface + hairline border + rounded-xl/2xl.
-- Hero: subtle grain overlay + **one** radial accent glow (not a full-page wash). No warm/cream/peach washes.
-- **Project stage (hero, right column):** a deck of app-store-style posters, one *world* per project (its own colours and backdrop, drawn from the product). This is the only place where colours other than the accent are used on large areas; the controls around the deck stay in the site's tokens.
+Scale: 14 / 16 / 18 / 22 / 28 / fluid 32–50 (`h-section`) / fluid 40–84 (`h-page`). Compounds with a hyphen stay on one line (`KeepWords`).
 
-## Motion (decision: keep-for-now under guardrails)
+## Layout
 
-- **Dropped:** `HeroFan`; **Embla carousel** and GSAP parallax project cards (`ParallaxMedia`/`ParallaxLetter`/`ProjectMediaCarousel`) — home featured work is static images in the Freelance Lane.
-- **Project stage:** no carousel library. CSS transforms plus one small client component. No autoplay: posters move on swipe, click or arrow keys, films (`public/stage/*.mp4`, muted, < 1.5 MB) load only after play. **A still must be the film's exact first frame**, so the picture turns into the film without a jump.
-- **Keep:** Lenis smooth-scroll (gated on `prefers-reduced-motion`, raf via Motion `frame.update` for `whileInView`), scroll reveals, `IntroSequence` — **on a budget**.
-- **IntroSequence (production):** currently **cut** via `ACTIVE_MOTION_CUTS.introSequence` in `frontend/src/lib/motionBudget.ts` after Lighthouse miss; implementation remains for re-enable when budget allows.
-- **Guardrails (non-negotiable):**
-  - `prefers-reduced-motion` honored everywhere.
-  - **Performance budget:** mobile Lighthouse Performance ≥ 90; healthy LCP/INP. Measure after porting.
-  - **IntroSequence:** once per session, < ~800ms, must not block the LCP element.
-  - **Documented cut order if budget breaks:** IntroSequence → Lenis.
-  - **2026-05-31 local Lighthouse (mobile, simulated throttling, static export via `serve out`):** Performance **83** with full motion; LCP **4.7s** (IntroSequence overlay); INP **47ms**. Applied cut **IntroSequence** → **91** Performance, LCP **3.5s**. Lenis cut not required. Re-measure on production host after deploy.
+- Container `wrap`, 78rem. Groups are held by space and single lines, not by cards.
+- One filled button leads. The header's booking button appears only once the page's own has scrolled away.
+- Radius: 6 px for buttons and inner panes, 10 px for the demo ground, none on paper. The portrait is a cut-out standing on the yellow close.
+- No label above headings, no badges, no numbering on things that are not steps.
 
-## Stack
+## Motion
 
-Next.js 16 (static export), React 19, Tailwind v4 (`@theme`), Lenis, GSAP, Motion. Bilingual `[locale]` routing retained.
+- The Agent demo plays a request's steps after the visitor asked for it, then draws the marker. The first picture stands still.
+- The Project stage moves on swipe, click, arrow keys and play. No autoplay. A still must be the film's exact first frame.
+- No scroll effects, no smooth-scroll library, no intro. `prefers-reduced-motion` turns the rest off.
+- **Budget:** mobile Lighthouse Performance ≥ 90.
 
 ## Responsive contract
 
-Validate with no horizontal overflow at: 360×800, 390×844, 430×932, 600×960, 820×1180, 1024×768, 1366×768, 1440×900, 1920×1080.
+No horizontal overflow at: 360×800, 390×844, 430×932, 600×960, 820×1180, 1024×768, 1366×768, 1440×900, 1920×1080.

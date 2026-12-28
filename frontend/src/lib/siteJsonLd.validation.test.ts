@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { buildSiteJsonLdGraph } from "./siteJsonLd";
 import { buildFaqJsonLdPayload } from "./faqJsonLd";
-import { coachingFaq } from "@/data/programmierenLernenMitKi";
+import { coachingLanding } from "@/data/coachingLanding";
 import type { Locale } from "./i18n";
 
 /** Structural checks aligned with schema.org / Rich Results expectations. */
@@ -29,7 +29,7 @@ describe("JSON-LD structural validation", () => {
   it.each<Locale>(["de", "en"])(
     "emits a parseable FAQPage payload for %s",
     (locale) => {
-      const items = coachingFaq[locale].slice(0, 2);
+      const items = coachingLanding[locale].faq.slice(0, 2);
       const payload = buildFaqJsonLdPayload(items, locale);
       const serialized = JSON.stringify(payload);
       expect(() => JSON.parse(serialized)).not.toThrow();

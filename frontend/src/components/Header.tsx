@@ -2,205 +2,170 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { SchedulingLink } from "./SchedulingLink";
-import { ThemeToggle } from "./ThemeToggle";
-import { LocaleSwitcher } from "./LocaleSwitcher";
-import { mobileNavPanelClass, nextMobileNavOpen } from "@/lib/mobileNav";
-import { siteChromeCopy } from "@/lib/siteChromeCopy";
+import { useEffect, useRef, useState } from "react";
+import type { SchedulingPlacement } from "@/lib/click-telemetry";
 import {
-  siteChromeMoreLinks,
-  siteChromeNav,
-  type SiteChromeNavItem,
-} from "@/lib/siteChromeNav";
-import type { HomePageSectionId } from "@/lib/homeSections";
-import { isLocaleHomePath } from "@/lib/localeHomePath";
-import type { Locale } from "@/lib/i18n";
-import { localePath } from "@/lib/i18n";
+  aiLandingPath,
+  appLandingPath,
+  coachingLandingPath,
+  getAlternateLocalePath,
+  localePath,
+  type Locale,
+} from "@/lib/i18n";
+import { SchedulingLink } from "./SchedulingLink";
 
-type Props = {
-  locale: Locale;
-  schedulingUrl: string;
-};
+const copy = {
+  de: {
+    nav: "Hauptnavigation",
+    home: "Hannes Duve, Startseite",
+    ai: "KI-Integration",
+    apps: "Apps",
+    prices: "Preise",
+    book: "Gespräch buchen",
+    bookShort: "Buchen",
+    menu: "Menü",
+    close: "Schließen",
+    other: "English",
+  },
+  en: {
+    nav: "Main navigation",
+    home: "Hannes Duve, home",
+    ai: "AI integration",
+    apps: "Apps",
+    prices: "Prices",
+    book: "Book a call",
+    bookShort: "Book",
+    menu: "Menu",
+    close: "Close",
+    other: "Deutsch",
+  },
+} as const;
 
-const SCROLL_OFFSET = 100;
-
-function scrollSpySectionIds(nav: SiteChromeNavItem[]): HomePageSectionId[] {
-  return ["hero", ...nav.map((item) => item.id)];
+/** The offering is part of the name on landing pages, so a booking says what it is about. */
+function bookingPlacement(pathname: string, locale: Locale): SchedulingPlacement {
+  const at = (path: string) => pathname.startsWith(path.slice(0, -1));
+  if (at(aiLandingPath(locale)) || at(appLandingPath(locale))) return "hero-freelance";
+  if (at(coachingLandingPath(locale))) return "hero-coaching";
+  return "header";
 }
 
-export function Header({ locale, schedulingUrl }: Props) {
+export function Header({ locale, schedulingUrl }: { locale: Locale; schedulingUrl: string }) {
   const pathname = usePathname();
-  const isHome = isLocaleHomePath(pathname);
-  const [active, setActive] = useState<HomePageSectionId>("hero");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const base = localePath(locale);
-  const chrome = siteChromeCopy(locale);
-  const nav = siteChromeNav(locale);
-  const moreLinks = siteChromeMoreLinks(locale, {
-    freelance: chrome.moreFreelanceLabel,
-    coaching: chrome.moreCoachingLabel,
-  });
-  const spyIds = scrollSpySectionIds(nav);
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const [bookable, setBookable] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const t = copy[locale];
+  const home = localePath(locale);
+  const other: Locale = locale === "de" ? "en" : "de";
+  /** Bound to the page it was opened on, so going somewhere else closes it. */
+  const open = openOn === pathname;
+  const close = () => setOpenOn(null);
 
   useEffect(() => {
-    if (!isHome) {
-      setActive("hero");
-      return;
-    }
-
-    const onScroll = () => {
-      const y = window.scrollY + SCROLL_OFFSET;
-      let current: HomePageSectionId = "hero";
-      for (const id of spyIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        if (el.offsetTop <= y) current = id;
-      }
-      setActive(current);
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isHome, spyIds.join(",")]);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpenOn(null);
+      toggleRef.current?.focus();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
+  }, [open]);
 
+  /** One booking button at a time: this one waits until the page's own has scrolled away. */
   useEffect(() => {
-    if (!menuOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [menuOpen]);
+    const first = document.querySelector("[data-book-first]");
+    /* Fast scrolling delivers several entries at once. Only the last one is current. */
+    const observer = new IntersectionObserver(
+      (entries) => setBookable(!entries[entries.length - 1].isIntersecting),
+      { rootMargin: "-64px 0px 0px" },
+    );
+    observer.observe(first ?? document.createElement("i"));
+    return () => observer.disconnect();
+  }, [pathname]);
 
-  const navLabel = locale === "en" ? "Main navigation" : "Hauptnavigation";
-  const sectionLinkClass = (isActive: boolean) =>
-    isActive
-      ? "rounded-full px-3.5 py-2 text-sm text-accent transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      : "rounded-full px-3.5 py-2 text-sm text-muted transition hover:bg-accent/10 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  const links = [
+    { href: aiLandingPath(locale), label: t.ai },
+    { href: appLandingPath(locale), label: t.apps },
+    { href: `${home}#prices`, label: t.prices },
+  ];
 
-  const closeMenu = () => setMenuOpen(false);
+  const language = (className: string) => (
+    <Link
+      href={getAlternateLocalePath(pathname, other)}
+      hrefLang={other}
+      lang={other}
+      className={className}
+      onClick={close}
+    >
+      {t.other}
+    </Link>
+  );
 
   return (
-    <>
-      <header className="sticky top-0 z-50 border-b border-transparent bg-background/75 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 dark:supports-[backdrop-filter]:bg-background/80">
-        <div className="mx-auto flex h-14 max-w-[68rem] items-center justify-between gap-3 px-4 sm:px-6">
-          <Link
-            href={base}
-            className="font-display text-lg tracking-tight text-foreground focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            aria-label={chrome.logoAriaLabel}
-          >
-            Hannes Duve
-          </Link>
-
-          <nav
-            className="hidden items-center gap-0.5 md:flex"
-            aria-label={navLabel}
-          >
-            {nav.map((item) => (
-              <a
-                key={item.hash}
-                href={`${base}#${item.hash}`}
-                className={sectionLinkClass(active === item.id)}
-                aria-current={active === item.id && isHome ? true : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            {isHome ? (
-              <SchedulingLink
-                href={schedulingUrl}
-                placement={chrome.headerCta.placement}
-                locale={locale}
-                className="hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:inline-flex dark:text-stone-950"
-              >
-                {chrome.headerCta.label}
-              </SchedulingLink>
-            ) : null}
-            <LocaleSwitcher locale={locale} />
-            <ThemeToggle />
-            <button
-              type="button"
-              className="grid h-9 w-9 place-items-center rounded-full border border-border bg-card text-sm text-foreground transition hover:border-accent/40 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-nav"
-              aria-label={
-                menuOpen ? chrome.menuCloseLabel : chrome.menuToggleLabel
-              }
-              onClick={() => setMenuOpen((open) => nextMobileNavOpen(open))}
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <div className="wrap flex h-16 items-center gap-3 sm:gap-8">
+        <Link
+          href={home}
+          aria-label={t.home}
+          className="mr-auto whitespace-nowrap py-3 text-read font-extrabold tracking-tight md:mr-0"
+        >
+          Hannes Duve
+        </Link>
+        <nav aria-label={t.nav} className="mr-auto hidden gap-7 text-ui md:flex">
+          {links.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={item.href === pathname ? "page" : undefined}
+              className="py-3 decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
             >
-              <span aria-hidden>{menuOpen ? "✕" : "☰"}</span>
-            </button>
-          </div>
-        </div>
-      </header>
-
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <SchedulingLink
+          href={schedulingUrl}
+          placement={bookingPlacement(pathname, locale)}
+          locale={locale}
+          className={`btn btn-quiet !min-h-11 whitespace-nowrap !px-4 !py-1.5 sm:!px-5 ${bookable ? "" : "!hidden"}`}
+        >
+          <span className="sm:hidden">{t.bookShort}</span>
+          <span className="hidden sm:inline">{t.book}</span>
+        </SchedulingLink>
+        {language("hidden py-3 text-ui hover:underline hover:decoration-2 hover:underline-offset-8 md:block")}
+        <button
+          ref={toggleRef}
+          type="button"
+          className="-mr-2 min-h-11 px-2 text-ui md:hidden"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpenOn(open ? null : pathname)}
+        >
+          {open ? t.close : t.menu}
+        </button>
+      </div>
       <nav
-        id="mobile-nav"
-        className={`fixed inset-x-0 top-14 z-40 flex max-h-[calc(100dvh-3.5rem)] flex-col gap-1 overflow-y-auto border-t border-border bg-background p-5 transition duration-300 ease-out md:hidden ${mobileNavPanelClass(menuOpen)}`}
-        aria-label={chrome.mobileNavLabel}
-        aria-hidden={!menuOpen}
-        inert={menuOpen ? undefined : true}
+        id="site-menu"
+        hidden={!open}
+        aria-label={t.menu}
+        className="absolute inset-x-0 top-full border-b border-border bg-background pb-4 md:hidden"
       >
-        <div className="flex flex-col gap-2 border-b border-border pb-4">
-          <SchedulingLink
-            href={schedulingUrl}
-            placement={chrome.mobileFreelanceCta.placement}
-            locale={locale}
-            className="inline-flex w-full justify-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-stone-950"
-            onClick={closeMenu}
-          >
-            {chrome.mobileFreelanceCta.label}
-          </SchedulingLink>
-          <SchedulingLink
-            href={schedulingUrl}
-            placement={chrome.mobileCoachingCta.placement}
-            locale={locale}
-            className="inline-flex w-full justify-center rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-accent/40 hover:bg-accent/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            onClick={closeMenu}
-          >
-            {chrome.mobileCoachingCta.label}
-          </SchedulingLink>
+        <div className="wrap flex flex-col">
+          {links.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={item.href === pathname ? "page" : undefined}
+              className="border-b border-border py-3.5 text-lead font-bold tracking-tight"
+              onClick={close}
+            >
+              {item.label}
+            </Link>
+          ))}
+          {language("py-3.5 text-read")}
         </div>
-        <div className="my-2 h-px bg-border" aria-hidden />
-        {nav.map((item) => (
-          <a
-            key={item.hash}
-            href={`${base}#${item.hash}`}
-            className="rounded-xl px-4 py-3 text-base text-foreground transition hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            onClick={closeMenu}
-          >
-            {item.label}
-          </a>
-        ))}
-        {moreLinks.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="rounded-xl px-4 py-3 text-base text-muted transition hover:bg-accent/10 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            onClick={closeMenu}
-          >
-            {item.label}
-          </Link>
-        ))}
       </nav>
-    </>
+    </header>
   );
 }

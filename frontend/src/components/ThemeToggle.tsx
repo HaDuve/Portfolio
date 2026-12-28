@@ -1,76 +1,36 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { shouldUseDarkClass, type Theme } from "@/lib/theme";
+import type { Locale } from "@/lib/i18n";
 
-function applyTheme(theme: Theme) {
-  const prefersDark = window.matchMedia(
-    "(prefers-color-scheme: dark)",
-  ).matches;
-  document.documentElement.classList.toggle(
-    "dark",
-    shouldUseDarkClass(theme, prefersDark),
-  );
-}
-
-function getTheme(): Theme {
-  const raw = localStorage.getItem("theme");
-  if (raw === "light" || raw === "dark" || raw === "system") return raw;
-  return "system";
-}
-
-const listeners = new Set<() => void>();
-
-function emit() {
-  listeners.forEach((l) => l());
-}
+const copy = {
+  de: { dark: "Dunkel anzeigen", light: "Hell anzeigen" },
+  en: { dark: "Switch to dark", light: "Switch to light" },
+} as const;
 
 function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
+  const observer = new MutationObserver(listener);
+  observer.observe(document.documentElement, { attributeFilter: ["class"] });
+  return () => observer.disconnect();
 }
 
-function transitionTheme(theme: Theme) {
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+const isDark = () => document.documentElement.classList.contains("dark");
 
-  const run = () => applyTheme(theme);
+export function ThemeToggle({ locale }: { locale: Locale }) {
+  const dark = useSyncExternalStore(subscribe, isDark, () => false);
 
-  if (typeof document.startViewTransition === "function" && !prefersReducedMotion) {
-    document.startViewTransition(run);
-  } else {
-    run();
-  }
-}
-
-function setStoredTheme(theme: Theme) {
-  localStorage.setItem("theme", theme);
-  transitionTheme(theme);
-  emit();
-}
-
-export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => "system");
-
-  const cycle = () => {
-    const next: Theme =
-      theme === "light" ? "dark" : theme === "dark" ? "system" : "light";
-    setStoredTheme(next);
+  const toggle = () => {
+    document.documentElement.classList.toggle("dark", !dark);
+    try {
+      localStorage.setItem("theme", dark ? "light" : "dark");
+    } catch {
+      /* Private windows may refuse storage. The switch still works for this visit. */
+    }
   };
 
-  const label =
-    theme === "light" ? "Light" : theme === "dark" ? "Dark" : "System";
-
   return (
-    <button
-      type="button"
-      onClick={cycle}
-      suppressHydrationWarning
-      className="rounded-full border border-zinc-300/80 bg-white/80 px-3 py-1.5 text-xs font-medium text-zinc-800 shadow-sm backdrop-blur transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-100 dark:hover:bg-zinc-800"
-      aria-label={`Theme: ${label}. Click to cycle.`}
-    >
-      {label}
+    <button type="button" onClick={toggle} className="link min-h-11">
+      {copy[locale][dark ? "light" : "dark"]}
     </button>
   );
 }

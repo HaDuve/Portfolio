@@ -1,21 +1,36 @@
 import profile from "@/data/profile.json";
-import { coachingLandingPath, devLandingPath, type Locale } from "./i18n";
+import { aiLandingPath, appLandingPath, coachingLandingPath, type Locale } from "./i18n";
 import {
   offeringBaselineEur,
   offeringLadder,
   offeringTier,
   type OfferingTierId,
 } from "./offeringLadder";
-import type { Profile } from "@/types/content";
 
 export const SITE_JSON_LD_BASE = "https://hannesduve.com";
 
 export type JsonLdGraphNode = Record<string, unknown>;
 
+const AREA_SERVED = ["Germany", "Austria", "Switzerland"].map((name) => ({
+  "@type": "Country",
+  name,
+}));
+
 function personJobTitle(locale: Locale): string {
-  return locale === "en"
-    ? "Freelance Senior Full-Stack and Mobile Developer"
-    : "Freelance Senior Full-Stack- und Mobile-Entwickler";
+  return locale === "en" ? "Freelance AI Engineer" : "AI Engineer (freiberuflich)";
+}
+
+function aiServiceCopy(locale: Locale) {
+  const isEn = locale === "en";
+  return {
+    name: isEn ? "AI integration and automation" : "KI-Integration und Automatisierung",
+    description: isEn
+      ? "AI built into existing software and automated workflows, with approval before anything is sent or paid."
+      : "KI in bestehender Software und automatisierte Abläufe, mit Freigabe vor jedem Versand und jeder Zahlung.",
+    types: isEn
+      ? ["AI integration", "Workflow automation", "AI agent development"]
+      : ["KI-Integration", "Automatisierung", "Entwicklung von KI-Agenten"],
+  };
 }
 
 function freelanceServiceCopy(locale: Locale) {
@@ -126,7 +141,8 @@ export function collectSiteJsonLdIds(graph: JsonLdGraphNode[]): string[] {
     }
     if (Array.isArray(node.offers)) {
       for (const offer of node.offers as JsonLdGraphNode[]) {
-        if (typeof offer["@id"] === "string") {
+        /* A node with nothing but an @id points at an offer defined elsewhere. */
+        if (typeof offer["@id"] === "string" && offer["@type"]) {
           ids.push(offer["@id"]);
         }
       }
@@ -136,16 +152,18 @@ export function collectSiteJsonLdIds(graph: JsonLdGraphNode[]): string[] {
 }
 
 export function buildSiteJsonLdGraph(locale: Locale): JsonLdGraphNode[] {
-  const p = profile as Profile;
+  const p = profile;
+  const aiId = `${SITE_JSON_LD_BASE}/#service-ai`;
   const freelanceId = `${SITE_JSON_LD_BASE}/#service-freelance`;
   const coachingId = `${SITE_JSON_LD_BASE}/#service-coaching`;
+  const ai = aiServiceCopy(locale);
   const freelance = freelanceServiceCopy(locale);
   const coaching = coachingServiceCopy(locale);
 
   const websiteDesc =
     locale === "en"
-      ? "Web and mobile apps (React Native/Expo) and full-stack development for SMEs in the DACH region."
-      : "Web-Apps, Mobile Apps (React Native/Expo) und Full-Stack-Entwicklung für KMU im DACH-Raum.";
+      ? "AI integration, automation and apps for your business."
+      : "KI-Integration, Automatisierung und Apps für dein Unternehmen.";
 
   return [
     {
@@ -153,7 +171,7 @@ export function buildSiteJsonLdGraph(locale: Locale): JsonLdGraphNode[] {
       "@id": `${SITE_JSON_LD_BASE}/#person`,
       name: p.name,
       url: `${SITE_JSON_LD_BASE}/${locale}/`,
-      image: `${SITE_JSON_LD_BASE}/profile.jpg`,
+      image: `${SITE_JSON_LD_BASE}/hannes-duve.jpg`,
       jobTitle: personJobTitle(locale),
       knowsLanguage: ["de", "en"],
       sameAs: p.social.map((s) => s.href),
@@ -162,23 +180,33 @@ export function buildSiteJsonLdGraph(locale: Locale): JsonLdGraphNode[] {
       "@type": "WebSite",
       "@id": `${SITE_JSON_LD_BASE}/#website`,
       url: `${SITE_JSON_LD_BASE}/${locale}/`,
-      name: "Hannes Duve — Freelance Full-Stack & Mobile",
+      name: "Hannes Duve, AI Engineer",
       description: websiteDesc,
       inLanguage: locale === "en" ? ["en", "de-DE"] : ["de-DE", "en"],
       publisher: { "@id": `${SITE_JSON_LD_BASE}/#person` },
     },
     {
       "@type": "Service",
+      "@id": aiId,
+      name: ai.name,
+      description: ai.description,
+      url: `${SITE_JSON_LD_BASE}${aiLandingPath(locale)}`,
+      provider: { "@id": `${SITE_JSON_LD_BASE}/#person` },
+      areaServed: AREA_SERVED,
+      serviceType: ai.types,
+      /* Same price list as app work, so the offers are referenced instead of repeated. */
+      offers: (["micro-mvp", "mvp", "ongoing"] as const).map((tier) => ({
+        "@id": `${SITE_JSON_LD_BASE}/#offer-${tier}`,
+      })),
+    },
+    {
+      "@type": "Service",
       "@id": freelanceId,
       name: freelance.name,
       description: freelance.description,
-      url: `${SITE_JSON_LD_BASE}${devLandingPath(locale)}`,
+      url: `${SITE_JSON_LD_BASE}${appLandingPath(locale)}`,
       provider: { "@id": `${SITE_JSON_LD_BASE}/#person` },
-      areaServed: [
-        { "@type": "Country", name: "Germany" },
-        { "@type": "Country", name: "Austria" },
-        { "@type": "Country", name: "Switzerland" },
-      ],
+      areaServed: AREA_SERVED,
       serviceType: freelance.types,
       offers: [
         hourlyOffer(locale),

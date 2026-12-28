@@ -1,30 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { AhrefsAnalytics } from "@/components/AhrefsAnalytics";
 import { GoogleAdsTag } from "@/components/GoogleAdsTag";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/app/json-ld";
 import profile from "@/data/profile.json";
-import { ACTIVE_MOTION_CUTS } from "@/lib/motionBudget";
 import { isLocale, siteCopy, type Locale } from "@/lib/i18n";
 import { localeOgImages } from "@/lib/ogMeta";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+/** Its capital I has serifs: "KI" and "AI" never read as "Kl" and "Al". */
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const displaySerif = Instrument_Serif({
-  variable: "--font-display-serif",
-  subsets: ["latin"],
-  weight: "400",
 });
 
 const themeInit = `
@@ -107,6 +97,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: copy.title,
       description: copy.description,
+      images: localeOgImages(locale),
     },
     category: "technology",
   };
@@ -122,14 +113,11 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} ${displaySerif.variable} h-full antialiased`}
+      className={`${schibsted.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
         <GoogleAdsTag />
-        {ACTIVE_MOTION_CUTS.introSequence ? null : (
-          <link rel="preload" href="/fan-object.png" as="image" type="image/png" />
-        )}
         <AhrefsAnalytics />
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
@@ -139,6 +127,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <JsonLd locale={locale} />
         <Header locale={locale} schedulingUrl={profile.schedulingUrl} />
         {children}
+        <Footer locale={locale} />
       </body>
     </html>
   );

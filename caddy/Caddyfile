@@ -29,6 +29,13 @@ hannesduve.com {
 	@root path /
 	redir @root /de/ 308
 
+	# Taken off the site. Deploys copy over the old files and never delete, so block them here.
+	# Needs its own handle: a bare respond would run after the file server's.
+	@retired path /profile.jpg /projects/* /assets/*
+	handle @retired {
+		respond 410
+	}
+
 	handle /api/* {
 		reverse_proxy analytics:3000
 	}

@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Source of public/og-de.png and og-en.png. Needs the dev server for the font: see README. -->
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; padding: 56px 76px 68px; display: flex; flex-direction: column;
+    justify-content: space-between; background: #fff; color: oklch(21% 0.02 265); font-family: "Schibsted Grotesk", sans-serif; }
+  h1 { font-size: 88px; line-height: 1.27; font-weight: 800; letter-spacing: -0.035em; }
+  h1 span { white-space: nowrap; }
+  mark { padding: 0.02em 0.16em 0.07em; margin-inline: -0.06em; border-radius: 0.28em 0.1em 0.32em 0.12em;
+    background: oklch(93.5% 0.176 104); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  p { font-size: 34px; font-weight: 700; letter-spacing: -0.015em; }
+</style>
+<h1></h1>
+<p>Hannes Duve, AI Engineer</p>
+<script>
+  const text = {
+    de: "Ich baue <span>KI-Agenten</span>,<br /><mark>die fragen, bevor es ernst wird.</mark>",
+    en: "I build <span>AI agents</span><br /><mark>that ask before it gets serious.</mark>",
+  };
+  document.querySelector("h1").innerHTML = text[new URLSearchParams(location.search).get("lang")] ?? text.de;
+</script>

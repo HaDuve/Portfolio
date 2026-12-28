@@ -1,36 +1,25 @@
 import type { SchedulingPlacement } from "./click-telemetry";
+import {
+  aiLandingPath,
+  appLandingPath,
+  coachingLandingPath,
+  locales,
+  localePath,
+  type Locale,
+} from "./i18n";
 
-const HOME_PLACEMENTS: SchedulingPlacement[] = [
-  "header",
-  "mobile-freelance",
-  "mobile-coaching",
-  "hero-freelance",
-  "hero-coaching",
-  "lane-freelance",
-  "lane-coaching",
-  "contact-freelance",
-  "contact-coaching",
-];
+type SchedulingClick = { path: string; placement: SchedulingPlacement; locale: Locale };
 
-function homeClicks(locale: "de" | "en"): ReadonlyArray<{
-  path: string;
-  placement: SchedulingPlacement;
-  locale: "de" | "en";
-}> {
-  const path = locale === "de" ? "/de/" : "/en/";
-  return HOME_PLACEMENTS.map((placement) => ({ path, placement, locale }));
-}
-
-/** All Calendly SchedulingLink call sites (dual-lane home per locale + landing cta). */
-export const INSTRUMENTED_SCHEDULING_CLICKS: ReadonlyArray<{
-  path: string;
-  placement: SchedulingPlacement;
-  locale: "de" | "en";
-}> = [
-  ...homeClicks("de"),
-  ...homeClicks("en"),
-  { path: "/de/app-entwickeln-freelancer/", placement: "cta", locale: "de" },
-  { path: "/de/programmieren-lernen-mit-ki/", placement: "cta", locale: "de" },
-  { path: "/en/freelance-app-development/", placement: "cta", locale: "en" },
-  { path: "/en/vibe-coding-coach/", placement: "cta", locale: "en" },
-] as const;
+/** Every place a booking link stands. The header takes the offering's name on landing pages. */
+export const INSTRUMENTED_SCHEDULING_CLICKS: readonly SchedulingClick[] = locales.flatMap(
+  (locale) => {
+    const on = (path: string, ...placements: SchedulingPlacement[]) =>
+      placements.map((placement) => ({ path, placement, locale }));
+    return [
+      ...on(localePath(locale), "header", "hero-freelance", "contact-freelance"),
+      ...on(aiLandingPath(locale), "hero-freelance", "contact-freelance"),
+      ...on(appLandingPath(locale), "hero-freelance", "contact-freelance"),
+      ...on(coachingLandingPath(locale), "hero-coaching", "contact-coaching"),
+    ];
+  },
+);
