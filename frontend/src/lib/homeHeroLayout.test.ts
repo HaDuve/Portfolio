@@ -6,6 +6,14 @@ const heroSource = readFileSync(
   path.join(__dirname, "../components/Hero.tsx"),
   "utf8",
 );
+const stageSource = readFileSync(
+  path.join(__dirname, "../components/ProjectStage.tsx"),
+  "utf8",
+);
+const stageStyles = readFileSync(
+  path.join(__dirname, "../components/ProjectStage.module.css"),
+  "utf8",
+);
 const stripSource = readFileSync(
   path.join(__dirname, "../components/CredibilityStrip.tsx"),
   "utf8",
@@ -20,11 +28,21 @@ describe("home hero responsive layout contract", () => {
     expect(heroSource).toContain("min-w-0");
     expect(heroSource).toContain("max-w-6xl");
     expect(heroSource).toMatch(/max-w-\[38rem\]/);
-    expect(heroSource).toMatch(/max-w-\[420px\]/);
+    expect(heroSource).toContain("<ProjectStage locale={locale} />");
   });
 
-  it("sizes proof shots with min() so they shrink on narrow viewports", () => {
-    expect(heroSource).toMatch(/w-\[min\(/);
+  it("sizes posters with min() so they shrink on narrow viewports", () => {
+    expect(stageStyles).toMatch(/--poster-w: min\(/);
+  });
+
+  it("loads a film only after play, muted and inline", () => {
+    expect(stageSource).toMatch(/film && wantsVideo \? \(\s*<video/);
+    expect(stageSource).toMatch(/\bmuted\b/);
+    expect(stageSource).toMatch(/\bplaysInline\b/);
+  });
+
+  it("respects reduced motion", () => {
+    expect(stageStyles).toContain("prefers-reduced-motion: reduce");
   });
 
   it("wraps credibility strip items instead of forcing horizontal scroll", () => {

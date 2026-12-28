@@ -10,6 +10,9 @@ _Avoid_: Hub, landing page (when referring to the home)
 **Lane** — a full home-page section dedicated to one offering, deep enough to convert on its own. Two lanes: the **Freelance Lane** (featured projects + rates strip + services grid) and the **Coaching Lane** (4-step timeline + inline FAQ). Replaces the old **Hub Block** (two link tiles). Each lane ends with its own CTA plus a "more →" link to the matching Landing Page.
 _Avoid_: Tile, Hub Block, card row
 
+**Project stage** — the deck of project posters in the Hero. Each poster is a **still** (headline plus phone screenshot) that turns into a **film** (short, silent screen recording with captions) when the visitor presses play. Shows shipped products only, with demo data, never client or user data.
+_Avoid_: Carousel, proof shots, slider
+
 **Services Section** — four service cards (Web & web apps, Mobile apps, Backend & Cloud, Quality & ops) with one tight sentence each, living **inside the Freelance Lane**. Tone anchor: **production-grade quality, stable, reliable** (German-engineering register). Both offerings share one philosophy — durable, maintainable software — so the Freelance Lane no longer disparages "vibe coding"; it positions freelance work as high-quality, dependable engineering.
 _Avoid in copy_: "weggeworfen", "trägt"/"tragen" (rejected wording)
 

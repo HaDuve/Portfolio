@@ -29,10 +29,12 @@ Adopt the OKLch token set; map into Tailwind v4 `@theme`. Same palette as today,
 
 - Max width ~`68rem`; consistent gutters. Cards: surface + hairline border + rounded-xl/2xl.
 - Hero: subtle grain overlay + **one** radial accent glow (not a full-page wash). No warm/cream/peach washes.
+- **Project stage (hero, right column):** a deck of app-store-style posters, one *world* per project (its own colours and backdrop, drawn from the product). This is the only place where colours other than the accent are used on large areas; the controls around the deck stay in the site's tokens.
 
 ## Motion (decision: keep-for-now under guardrails)
 
 - **Dropped:** `HeroFan`; **Embla carousel** and GSAP parallax project cards (`ParallaxMedia`/`ParallaxLetter`/`ProjectMediaCarousel`) — home featured work is static images in the Freelance Lane.
+- **Project stage:** no carousel library. CSS transforms plus one small client component. No autoplay: posters move on swipe, click or arrow keys, films (`public/stage/*.mp4`, muted, < 1.5 MB) load only after play. **A still must be the film's exact first frame**, so the picture turns into the film without a jump.
 - **Keep:** Lenis smooth-scroll (gated on `prefers-reduced-motion`, raf via Motion `frame.update` for `whileInView`), scroll reveals, `IntroSequence` — **on a budget**.
 - **IntroSequence (production):** currently **cut** via `ACTIVE_MOTION_CUTS.introSequence` in `frontend/src/lib/motionBudget.ts` after Lighthouse miss; implementation remains for re-enable when budget allows.
 - **Guardrails (non-negotiable):**
